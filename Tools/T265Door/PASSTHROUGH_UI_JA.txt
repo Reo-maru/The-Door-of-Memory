@@ -1,0 +1,69 @@
+初期画面：パススルー用UI（Demo2 / 2026-11-10）
+
+2026-11-12更新：現在のDemo2はQuest/T265なしのPC体験モードで起動します。
+会話→街への入場→待機画面への帰還の操作はPC_EXPERIENCE_JA.txtを参照してください。
+以下のパススルー説明は、実物ドアのQuestモードを選んだ場合の動作です。
+
+開始時の表示
+・実写の上に、左側のPichanと右側の小さな案内カードを表示。
+・全画面の入力パネル／黒い待機幕はQuestには表示しません。
+・カードに場所→思い出→内容確認→入場の進行とマイク状態を表示。
+・中央のドア通過スペースにはパネルを置きません。
+・校正前は「体験の準備中です」と案内します。
+・街の準備ができても実写のまま。実際にドアをくぐると街へ切り替わります。
+・街側ではカードを隠し、かけら数と帰還案内を小さく表示。戻ると再表示。
+
+PC側で文字入力・再試行・リスタートしたい場合
+Demo2をPlayすると、PCのGameビューに操作画面が最初から表示されます。
+・左側：場所・記憶を入力し「記憶の場所へ行く」。既存の検索を直接実行します。
+・右側：「会話をはじめる」→場所を入力→「返答を送る」→思い出を入力→送信。
+  内容確認の後に「はい」を送信すると、既存の検索処理が1回実行されます。
+  「やり直し」で場所から聞き直します。マイクやQuestがなくても文字で進行できます。
+・日本語IMEの誤送信を防ぐためEnterは改行です。返答はボタンで送信してください。
+・「マイクを再試行」はQuest接続・ドア校正が有効で返答待ちの時に使用できます。
+  音声認識の受付は、引き続きドア付近のマイク範囲内だけです。
+・「現実へ戻す」は街の体験中にPCからパススルーへ戻すボタンです。
+・「リスタート」はDemo2を読み直します。ドアの校正もやり直してください。
+・「景色を大きく表示」でパネルを閉じ、「PC操作を開く」で戻せます。F2でも開閉可能です。
+  街の公開が完了した後だけ、既存の読み込み用カメラの固定視点を表示します。
+  PCの景色プレビューはQuest内の実写・頭の視点のミラーではありません。
+  読み込み途中や検索失敗中の街は出しません。PCプレビューでドア通過は発生しません。
+・検索が止まったときに出る左下の「現在の景色を表示」は、既存の復旧操作です。
+  上のパネル開閉とは異なり、準備待ちを終了させる操作です。
+またはMemoryTrackedDoor > Passthrough Welcome UIのInspectorボタンでも開閉できます。
+PC用カメラはXR描画を無効にし、専用のMemoryOperatorUIレイヤーだけを表示します。
+Canvasは1920×1080基準、縦横比が違うウィンドウでは全体が収まる縮尺に調整します。
+旧UIのボタン接続・会話・ローディングの進行処理は維持しています。
+
+配置変更
+XR Origin > Camera Offset > Physical Door Frame - calibrate in Play
+  > Reality Navigator Presentation > Passthrough Welcome Card
+カードはドア中央を基準に、右1.05m・高さ1.35m・現実側0.55m、幅0.9mです。
+実物のドア、マイク、設置スペースに合わせて位置を調整してください。
+全画面を覆わず、小さいカード部分だけ半透明の背景を使います。
+カードのGraphicはすべてraycastTarget=false。操作は音声とPC側で行います。
+
+Editorメニュー：Tools > Memory Demo > Door
+Setup Passthrough Welcome UI：配置・PC表示分離・保存（追加済みなら重複しません）
+Validate Passthrough Welcome UI：参照、描画分離、既存接続の検証
+Test And Preview Passthrough UI：操作画面の開閉、Raycast、既存44項目、UI画像生成
+Setup PC Operator Controls：PCボタン・文字返答・景色プレビューを生成・保存（配置済み）
+Validate PC Operator Controls：初期表示・ボタン接続・IME・XR描画分離を検証
+Test And Preview PC Controls：3種類の解像度でRaycast・マウス再表示と既存44項目を検証
+Test PC Conversation In Play Mode：Play直後に、保存済みボタンを使った文字返答等10項目を検証。
+  検索は実行しません。検証後はPlayを終了してテスト入力を破棄してください。
+
+追加ファイル
+Assets/Scripts/DesktopOperatorPanel.cs：PCの操作を既存の会話・パススルーへ接続
+Assets/Editor/DesktopOperatorBuilder.cs：Unity Editor APIによる生成と検証
+Assets/Scripts/PassthroughWelcomeUI.cs：PC初期表示・開閉の管理
+
+バックアップ
+Assets/Scenes/MemoryDemoBackups/demo2_BeforePassthroughUI.unity
+PC操作追加直前：Assets/Scenes/MemoryDemoBackups/demo2_BeforePCControls.unity
+復元する場合はUnity EditorでこのSceneを開き、必要に応じてSave Asでdemo2へ保存します。
+
+プレビュー
+ArtSource/PassthroughUI/WelcomePreview.pngはUIとモデルだけのUnity描画です。
+実写のキャプチャではありません。Windows + Quest Linkでの実機表示は未確認です。
+PCのGameビューで実写が見えなくても、それだけではQuest内のパススルー不具合とは判断できません。

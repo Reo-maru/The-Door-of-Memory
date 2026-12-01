@@ -1,0 +1,102 @@
+ドア付近のナビゲーター会話 — Demo2
+
+最新更新：初期UIを隠し、ぴーちゃんだけの展示表示へ変更しました。
+実物ドアモードで保存しています。スタッフ用操作画面はF2で開閉できます。
+最新手順：Docs/PICHAN_DOOR_EXHIBITION_JA.txt
+
+2026-11-19更新：ぴーちゃんの録音音声23本を取り込み、うち12本を質問・準備・入場・帰還へ接続しました。
+録音音声はMac/Windows共通で再生します。以下のWindows読み上げ説明は未収録の案内に適用されます。
+配置・音量・台詞一覧・更新ZIPの手順：Docs/PICHAN_RECORDED_VOICE_JA.txt
+
+2026-11-12更新：PCだけで一往復できるモードを追加し、Demo2の初期モードに設定しました。
+PC_EXPERIENCE_JA.txtに操作・音声・実物ドアモードへの戻し方を記載しています。
+
+2026-11-10更新：初期画面はパススルー用の案内カードへ変更済みです。
+PC操作画面は最初から表示され、会話開始・文字返答・直接検索をマウスで操作できます。
+画面上のボタンまたはF2で開閉します。詳しくはPASSTHROUGH_UI_JA.txtを参照してください。
+
+体験の流れ
+1. Quest Linkのパススルーから開始。
+2. ドア位置を校正し、ドアの現実側にあるマイクへ近づくと案内開始。
+3. 「行きたい場所」→「思い出・時間帯・気持ち」→読み返して確認。
+4. 「はい」で既存の検索ボタンと同じ処理を実行し、景色を準備。
+5. 準備完了の案内後、ドアを開けてくぐった時点で街へ切り替える。
+6. 同じドアから戻るとパススルーとナビゲーターへ戻る。
+7. 「もう一度」で同じ街へ。「別の場所」で新しい会話を始める。
+
+これは場所・思い出を聞く案内形式。自由質問に回答するLLMは使っていません。
+確認で「やり直し」と答えると、場所から聞き直します。
+準備完了や「はい」という返答だけで街へ入ることはありません。
+
+配置
+Demo2にはTools > Memory Demo > Door > Setup Door Navigatorで自動配置します。
+初回配置前のSceneはAssets/Scenes/MemoryDemoBackups/demo2_BeforeNavigator.unityへ保存。
+既存のApplyFromText / SearchAndMoveのOnClickは変更しません。
+従来のガイド字幕は維持し、読み上げだけ新しいナビゲーターへ一本化します。
+Play開始後はHierarchyのMemoryTrackedDoor > Door Navigator Controllerを選ぶと、
+Inspectorで会話状態、新しい会話、マイク再試行、文字で返答の代行ができます。
+
+人型モデル
+2026-11-10：指定されたPichanモデルを加工し、Demo2のNavigator Prefabへ設定済みです。
+既存の38ボーン・スキニングを検証し、待機と会話のアニメーションを追加しています。
+モデル詳細・編集用BlenderはArtSource/PichanNavigator/README_JA.txtを参照してください。
+以下は別モデルへ差し替える場合の手順です。
+用意した人型をUnityのPrefabにし、Door Navigator ControllerのNavigator Prefabへ指定します。
+モデルはPlay時にModel Slotへ生成します。足元原点、身長をメートル単位で調整してください。
+位置・向き・サイズの調整先：
+  XR Origin > Camera Offset > Physical Door Frame - calibrate in Play
+    > Reality Navigator Presentation
+      > Navigator Model Slot - assign prefab on controller
+ドアの校正に追従し、街に入ると非表示、現実へ戻ると再表示します。
+読み上げに同期した口パク・表情のアニメーションは今回の範囲には含みません。
+モデルの描画レイヤーは実行中の複製だけUIへ設定し、Colliderを無効にします。
+素材のPrefabを直接書き換えません。
+
+マイク位置
+外付けマイクをWindows PCへ接続します。Quest内蔵マイクではなく外付けマイクを
+Windowsの既定の入力デバイスにします。Link接続後にも既定マイクを確認してください。
+Door Navigator ControllerのMicrophone Positionは実物のマイク位置を指定します。
+ドア中央が原点、床がY=0、現実側が-Z。初期値はX=-0.9 / Y=0 / Z=-0.7m。
+Conversation Radiusは水平距離の受付範囲です。初期値1.6m。
+表示モデルの場所とマイクの場所は独立して調整できます。
+位置追跡・パススルー・ドア位置校正が有効で、現実側の受付範囲内にいる間だけ
+自動音声入力を開始します。離れたら停止し、戻ると現在の質問から再開します。
+オペレーターの文字入力はこの位置条件を使わず、機器なしの進行確認に使えます。
+
+Windowsの音声設定
+UnityのWindows.Speech.DictationRecognizerで既定マイクを認識します。
+日本語の音声認識言語、音声認識のプライバシー設定、デスクトップアプリのマイク許可を確認します。
+Windowsの音声認識サービスを使うため、オフライン専用の実装ではありません。
+音声データの扱いはWindowsの音声認識設定・サービスに従います。
+コードからOSの許可設定を自動変更したり、音声をファイルに保存したりはしません。
+Unityの公式資料はこのAPIについてWindows 10対応と記載しています。
+Windows 11を含め、使用するPCで認識が開始できるか必ず確認してください。
+利用できない場合は字幕とPC画面の文字入力で会話を進められます。
+
+読み上げはWindows PowerShell + System.Speechを使用します。
+日本語のSAPI音声が必要です。設定済みの既定出力へ再生されるので、
+Questのヘッドホンなど体験者が聞ける出力デバイスを選んでください。
+読み上げ中は認識を止め、終了後0.7秒以上間を空けて認識を始めます。
+返答の後は2秒ほど間を空けてください。1回の受付は最大30秒です。
+音声エラーや無音では自動再試行を連続させず、状態表示と「マイク再試行」で復帰します。
+
+確認方法
+Tools > Memory Demo > Door > Run Navigator Tests：会話・誤確認・再試行の検証。
+Tools > Memory Demo > Door > Test Saved Navigator Setup：
+保存済みDemo2を再読込し、既存ドア検証・参照・配置の重複がないことを確認。
+未保存の変更やPlay中には再読込しません。
+MacでもPC画面の「会話をはじめる」から、場所→思い出→はいの順に返答を渡せます。
+「はい」の後は既存の地図サービスの通信が始まるので、場所を確認して実行します。
+
+実機確認が残っている項目
+2026-11-09：Unity Editor上で会話16項目・既存ドア28項目がPASS。
+保存済みDemo2の再読込、参照、既存OnClick、二重生成しないことを確認。
+Windows条件分岐の音声コードもUnity同梱C#コンパイラーでコンパイル成功。
+これはMac上のAPI参照に対するコード検証で、Windows Playerビルド・実行試験ではありません。
+Windowsの日本語音声認識・SAPI読み上げ、外付けマイクの選択と回り込み、
+Quest内での字幕の読みやすさ、人型モデルの見え方、校正済みドアの実際の往復。
+今回のMac上のコンパイルや自動テストは、実機動作を保証するものではありません。
+
+公式資料
+https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/windows/speech/dictationrecognizer
+https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.selectvoicebyhints

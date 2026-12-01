@@ -1,0 +1,65 @@
+# Unity generates these locally.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+/.vscode/
+/.vs/
+
+# Local exports, repair backups and unrelated projects.
+/Outputs/
+/AmongUsAutoMute/
+/AmongUsAutoMute.zip
+/Assets/Scenes/MemoryDemoBackups/
+/Assets/Scenes/MemoryDemoBackups.meta
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Collaboration/
+
+# Large, unreferenced Osaka source model is preserved in GitHub Releases.
+# Required Osaka_Land textures remain tracked.
+/Assets/Osaka_Land/fbxOsaka.fbx
+/Assets/Osaka_Land/fbxOsaka.fbx.meta
+/.memorydoor-restore-*/
+
+# Credentials belong to the machine, never to source control.
+*.local.json
+*.local.json.meta
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Editor / OS scratch files.
+.DS_Store
+.utmp
+Thumbs.db
+Desktop.ini
+**/.mayaSwatches/
+**/__pycache__/
+*.pyc
+*.blend1
+*.blend2
+*.tmp
+*.tmp.meta
+*.bak
+**/node_modules/
+**/.venv/

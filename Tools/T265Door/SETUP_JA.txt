@@ -1,0 +1,133 @@
+記憶の扉：Quest 3 + T265 ドア連動
+
+2026-11-18：開いた扉から街が見えるポータルを追加しました。
+最新の起動・校正手順は同じフォルダの OPENING_PORTAL_JA.txt を参照してください。
+Demo2の保存時の初期モードはPC体験です。実機運用前に実物ドアモードへ切り替えます。
+
+対象：WindowsのUnity Editor + Meta Quest 3（Quest Link）
+シーン：Assets/Scenes/demo2.unity
+T265：Windows PCにUSB接続。可動するドアの下部へ固定。
+PC上の場所・記憶入力をオペレーターが操作し、体験者はQuestで通過する構成。
+
+1. Windowsへプロジェクトを用意する
+Assets、Packages、ProjectSettings、Toolsを同じプロジェクト内へコピーし、
+Unity 6000.4.3f1で開く。MacのLibrary・Tempはコピーしない。
+認証設定を含むため、公開リポジトリへのアップロードは不要。
+
+2. Questのパススルーを準備する
+Meta Horizon LinkでQuest 3を接続し、MetaをアクティブなOpenXRランタイムに設定する。
+LinkのDeveloper/Beta設定で開発者ランタイム機能とPassthrough over Linkを有効にする。
+UnityのXR Plug-in ManagementのStandaloneでOpenXRを有効にする。
+メニュー Tools > Memory Demo > Door > Enable Windows OpenXR Door Features を実行する。
+これはSession、Camera (Passthrough)、Oculus Touchプロファイルを有効にする。
+Quest内の床の高さとプレイエリアを実物のドアを含む場所に合わせる。
+境界システムを無効化する処理は追加していない。
+
+注意：Linkのパススルー実映像はQuest内で確認する。
+PCのGameビューが透明背景／黒でも、それだけではQuest内の映像状態は判断できない。
+
+3. Demo2を設定する
+demo2を開き、Playを止めて
+Tools > Memory Demo > Door > Setup Quest 3 T265 Door を実行する。
+実行前のSceneはAssets/Scenes/MemoryDemoBackupsへ自動バックアップされる。
+既に設定済みなら二重生成しない。
+SetupはXR Originを有効にしてAR Sessionとドア判定の参照を追加する。
+検索と記憶反映のボタン接続は維持する。
+街のロード用カメラは残し、実行中だけ小さなRenderTextureへ描画する。
+街全体を無効化せず、Questカメラの表示対象で切り替える。
+
+4. T265の送信環境（初回だけ）
+T265は現行のすべてのRealSense SDKで使える機器ではない。
+この手順はT265対応が公式に検証されたSDK 2.50.0系を固定して使う。
+Windows x64 / Python 3.9用の公式pyrealsense2ホイールがあることを確認済み。
+既存Pythonの環境を変えず、以下の専用環境で導入する。
+
+プロジェクトのフォルダでPowerShellを開く：
+  py -3.9 -m venv .venv-t265
+  .\.venv-t265\Scripts\python.exe -m pip install pyrealsense2==2.50.0.3812
+
+Python 3.9 x64が未導入ならPython公式配布を使用する。
+RealSense Viewerを使う場合もT265対応版を使用し、Unity用ブリッジ開始前にViewerのストリームを止める。
+T265の魚眼レンズを扉・床・取付金具で隠さない。
+センサーは固定枠や床ではなく、ドアと一緒に回転する側へ固定する。
+
+5. 送信開始
+  .\.venv-t265\Scripts\python.exe Tools\T265Door\t265_bridge.py
+
+同じPC内の127.0.0.1:9010へ、姿勢と信頼度を送る。
+風連動の9000番ポートとは別。外部PCには送信しない。
+接続に失敗するとエラーを表示して終了する。再実行したら角度を再校正する。
+終了はCtrl+C。
+
+6. 閉じた角度とドア位置を校正する
+UnityでPlay。HierarchyのMemoryTrackedDoorを選択する。
+Inspector下部のボタンをオペレーターが操作する。
+
+  1) 実物のドアを閉じ、T265の追跡が安定してから「閉じた角度を記録」。
+  2) ドアを十分に開き「ヒンジ軸を記録」。取付方向に応じた回転軸を求める。
+  3) ドアを閉じる。体験者は現実側に立つ。
+  4) 右コントローラーの同じ基準点をヒンジ側に合わせ、「ヒンジ…記録」。
+  5) 閉じたドアの戸先側に合わせ、「戸先…記録」。
+
+床はQuestのFloor原点を0mとして扱う。ドア位置を手で指定する場合は
+Camera Offset下のPhysical Door Frameを合わせ、現実側（ローカル-Z側）に立って
+「手動配置したドア位置を確定」を押す。
+ドア面の幅と高さも実物と合わせる。初期高さは2.1m。
+校正値はPlay中の値。毎回取り直す。Questの再センタリング・原点変更でも再校正する。
+頭の一時的な追跡喪失では表示を現実側へ戻し、原点変更がなければドア位置は保持する。
+
+7. 体験
+PCで既存の場所・記憶を入力し検索する。
+街の準備前はQuestは現実側のまま。HMD内の状態表示で準備を確認する。
+開口ポータル設定後は、扉を開くと開口部に街が見えます。
+扉を40度以上開き、ドア面を現実側から街側へくぐると街へ切り替わる。
+同じドアを逆向きにくぐるとパススルーに戻る。
+街側には、校正したドア位置に帰還用の緑色の枠を表示する。
+ドアが開くだけでは切り替わらない。T265は人の位置のセンサーではない。
+帰還後は同じ場所へ再入場できる。新しい検索を始めると現実側へ戻って準備し直す。
+再入場には現実側へ0.5m以上離れるか、現実側でドアをいったん閉じる。
+
+T265未接続、信頼度低下、受信停止、Questの位置追跡喪失では現実側へ戻る。
+パススルーそのものがランタイムで利用できない場合、実写表示までは保証できない。
+F8またはInspectorの「現実側に戻る」でも戻れる。
+現実側では既存の風連動に停止値を送る。
+
+8. 実機なしの検証
+Unityメニュー Tools > Memory Demo > Door > Run Door Logic Tests：
+通過方向、頭の揺れ、ドア幅、閉じた扉、位置ジャンプ、角度変換などを検証する。
+
+T265送信形式だけを検証する場合：
+  python Tools/T265Door/t265_bridge.py --simulate --seconds 15
+これは0度5秒→70度5秒を繰り返す人工データで、実機測定ではない。
+人工データは既定で拒否します。Editorで送信テストを行う時だけ、
+T265DoorTrackerのAllow Simulated InputをONにします。通常運用前に必ずOFFへ戻してください。
+通常運用と同時には起動しない。
+
+Python側のローカル通信テスト：
+  python -m unittest discover -s Tools/T265Door -p test_bridge.py -v
+
+9. 元のPCデモに戻す
+設定前のバックアップSceneを開けば元のPC用の構成を確認できる。
+Sceneを戻す場合はUnity EditorのSave Asでdemo2へ保存する。
+コード側の風制御追加はdoorPortal未接続なら以前の動作を維持する。
+
+確認の限界
+2026-11-09：Unity 6000.4.3f1でコンパイル、28項目のドア回帰検証、
+Editor APIによるdemo2保存と再読込後の参照検証に成功。
+Pythonの送信形式・ローカルUDP通信テスト2件にも成功。
+Unityの一時停止中も送信が継続していた場合は校正を保持する。
+実際の送信途絶・低信頼度では閉じた角度の再校正が必要。
+ここでの制作PCはMac。Quest 3 + Windows + T265の実機試験は未実施。
+角度の符号、実物ドアとQuest座標の一致、パススルー、地理位置の視点合わせは
+Windowsの実機環境で確認する必要がある。
+新しいコードはSDKをUnityへ直接追加せず、既存のOpenXR/AR Foundationを利用する。
+
+一次資料
+Unity OpenXR Meta Camera:
+https://docs.unity3d.com/Packages/com.unity.xr.meta-openxr@2.4/manual/features/camera.html
+Meta Passthrough over Link:
+https://developers.meta.com/vr/documentation/unity/unity-passthrough-use-over-link/
+RealSense SDK release notes:
+https://github.com/realsenseai/librealsense/wiki/Release-Notes
+pyrealsense2 2.50.0.3812:
+https://pypi.org/project/pyrealsense2/2.50.0.3812/

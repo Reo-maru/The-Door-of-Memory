@@ -1,0 +1,10 @@
+{
+    "name": "Reosanunity.Ceium.Editor",
+    "references": [
+      "Reosanunity.Ceium"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

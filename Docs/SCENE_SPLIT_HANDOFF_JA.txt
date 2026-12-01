@@ -1,0 +1,61 @@
+記憶の扉：展示PCへの開発引き継ぎ
+2026-11-19
+
+作業対象はUnity 6000.4.3f1のGraduationworkプロジェクト。
+起動シーンはAssets/Scenes/demo2.unity。最新の保存モードは実物ドア体験。
+初期UIは非表示で、ぴーちゃんとの会話から開始。PCのF2でスタッフ用操作画面を開く。
+PCのみの体験もメニューから切り替え可能。詳細：Docs/PICHAN_DOOR_EXHIBITION_JA.txt
+MemoryWorld.unityは追加ロード専用。Scene Listには両方が必要。
+Scene/Prefab YAMLの直接編集は禁止。Unity Editor APIで変更する。
+
+Demo2に残したもの
+ナビゲーター、会話、入力UI、場所検索、記憶の時間・感情、風制御、ドア、T265、
+XR Origin、ロード用カメラ、共通の光とVolume、MemoryWorldLoader。
+カメラとドアはExperience Coordinatesという共通CesiumGeoreferenceに所属する。
+
+MemoryWorldに移したもの
+街側CesiumGeoreference、PLATEAUの地形・建物・写真、元のGoogle用Tileset、
+素材補正、MemoryWorldContent。動的な街灯・足元の小物も街の座標の配下に生成される。
+体験用Cameraや会話UIはこのシーンには置かない。
+
+接続方法
+MemoryWorldLoaderが起動時にLoadSceneAsync(Additive)で追加ロード。
+ロード完了後にPlaceSearchMover.surfaceTileset、DemoFlowController.cityTileset、
+PlateauDemoSourceの各参照、MemoryMoodController.textureAppearanceを接続する。
+これらのシーン間参照をSceneファイルへ保存しない。
+共通側のCesiumGeoreference.changedで街側のECEF原点を同期する。
+XR Originを街シーンへ移動しないため、街の再読み込みでドアの所属は変わらない。
+
+表示
+地形・建物の読み込み完了と、実際に視野にメッシュがあることを既存DemoFlowControllerが判定。
+MemoryWorldLoader.IsReadyはシーン接続の完了であり、街の表示準備完了とは別。
+街が準備できても入場前のPC画面には表示しない。
+実物ドアモードでは開口部のみ表示→通過で街→逆通過でパススルー。
+PCモードでは準備後SpaceまたはF2内の「街へ入る」→WASD/右ドラッグ→戻る/Esc。
+
+既存の検索ボタン
+MemoryTextInterpreter.ApplyFromText() → PlaceSearchMover.SearchAndMove()の2接続を保持。
+シーン準備前に検索した場合は準備を待つ。会話や検索を二重起動しない。
+新しい会話・検索、追跡喪失時には既存ポータルの入場条件を解除する。
+
+Editorメニュー
+Scene Split/Setup Demo2 And MemoryWorld：初回分割、バックアップ、保存と再読込検証。
+Scene Split/Validate Saved Scene Split：シーン分離・参照・Scene List・既存UIを確認。
+Scene Split/Run Coordinate And Scene Tests：浮動原点と再接続を確認。
+PLATEAU/Use Shibuya PLATEAUとRestore Google Cityも分割した街シーンへ接続。
+PC Experience/Run Live PC Round Trip：実検索・往復・リスタートの自動検証。
+
+移行用アーカイブ
+Tools/ExhibitionTransfer/export_project.pyでAssets/Packages/ProjectSettings/Tools/Docs/ArtSourceをZIP化。
+Library・Temp・アカウント・チャット・Python仮想環境を含めない。
+全ファイルのZIP CRCを確認し、SHA-256を隣に出力する。
+既存API設定を含む。認証情報をチャットや公開成果物に転載しない。
+
+確認済み結果のファイル
+ArtSource/PCExperience/LiveVerification.txt
+ArtSource/SceneSplit/Verification.txt
+ArtSource/DoorPortal/Verification.txt
+
+Quest 3 + Windows + T265実機、Windows音声入力・読み上げ、DMX実機はこのMacでは未確認。
+導入手順：Docs/EXHIBITION_PC_SETUP_JA.txt
+元の構成：Assets/Scenes/MemoryDemoBackups/demo2_BeforeSceneSplit.unity

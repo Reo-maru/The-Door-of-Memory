@@ -1,0 +1,18 @@
+[DoorNavigatorTests] PASS: 13 assertions. No microphone or search started.
+[DoorNavigatorTests] PASS: 16 assertions. No microphone or search started.
+[TrackedDoorTests] PASS: 28 assertions. No device or scene modification.
+[DoorNavigator] Saved/reloaded and idempotent setup PASS. Windows hardware not tested.
+[Pichan] PASS: bone references / bind poses / normalized four-weight skinning / Animator / navigator connection. Vertices: 197265
+[Pichan] Navigator prefab assigned and Demo2 saved. Original Blender file untouched.
+[Pichan] Unity sampled NavigatorIdle bounds: Center: (-0.05, 0.19, 0.77), Extents: (0.66, 0.59, 0.89)
+[Pichan] Unity sampled NavigatorTalk bounds: Center: (-0.05, 0.19, 0.77), Extents: (0.66, 0.59, 0.89)
+[Pichan] Unity skin deformation and preview render PASS.
+[Pichan] PASS: bone references / bind poses / normalized four-weight skinning / Animator / navigator connection. Vertices: 197265
+[Pichan] Navigator prefab assigned and Demo2 saved. Original Blender file untouched.
+[Pichan] Unity sampled NavigatorIdle bounds: Center: (-0.05, 0.19, 0.77), Extents: (0.66, 0.59, 0.89)
+[Pichan] Unity sampled NavigatorTalk bounds: Center: (-0.05, 0.19, 0.77), Extents: (0.66, 0.59, 0.89)
+[Pichan] Animator Idle -> Talk -> Idle transitions PASS; height and ground origin PASS.
+[Pichan] Unity skin deformation and preview render PASS.
+[DoorNavigatorTests] PASS: 16 assertions. No microphone or search started.
+[TrackedDoorTests] PASS: 28 assertions. No device or scene modification.
+[DoorNavigator] Saved/reloaded and idempotent setup PASS. Windows hardware not tested.

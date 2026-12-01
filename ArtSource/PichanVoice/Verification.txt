@@ -1,0 +1,42 @@
+PASS
+2026-11-19T16:23:16
+Recorded playback, interruption, microphone exclusion and animation verified.
+PC voice does not require Quest or T265
+exactly one active audio listener
+Pichan_01 decoded mono audio
+Pichan_02 decoded mono audio
+Pichan_03 decoded mono audio
+Pichan_04 decoded mono audio
+Pichan_05 decoded mono audio
+Pichan_06 decoded mono audio
+Pichan_07 decoded mono audio
+Pichan_08 decoded mono audio
+Pichan_09 decoded mono audio
+Pichan_10 decoded mono audio
+Pichan_11 decoded mono audio
+Pichan_12 decoded mono audio
+Pichan_13 decoded mono audio
+Pichan_14 decoded mono audio
+Pichan_15 decoded mono audio
+Pichan_16 decoded mono audio
+Pichan_17 decoded mono audio
+Pichan_18 decoded mono audio
+Pichan_19 decoded mono audio
+Pichan_20 decoded mono audio
+Pichan_21 decoded mono audio
+Pichan_22 decoded mono audio
+Pichan_23 decoded mono audio
+startup does not autoplay voice
+conversation button starts supplied recording
+microphone cannot start during recorded speech
+recorded speech keeps speaking state across frames
+navigator animation follows recorded voice
+audio source produces nonzero samples
+reply interrupts old prompt and plays memory question
+one source prevents overlapping recordings
+cancel stops audio and speaking state
+speech toggle also silences recordings
+multi-clip prompt reaches second recording
+speaking state lasts until complete sequence finishes
+natural completion clears source
+disable stops recording and microphone

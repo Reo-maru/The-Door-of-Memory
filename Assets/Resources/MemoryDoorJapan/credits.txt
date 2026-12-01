@@ -1,0 +1,155 @@
+「記憶の扉」全国地名検索データ
+
+国土交通省「国土数値情報」を加工して作成。
+・鉄道データ（2025年）から、同一名の近接駅をまとめたグループの代表駅を選び、駅を表す線の中点を算出しました。
+  https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html
+・市町村役場等及び公的集会施設データ（2022年）から本庁を抽出し、市区町村名で検索する際の代表地点としました。本庁を区域内で確認できない市区町村は、行政区域データの区域内の一点で補っています。
+  https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P05-v3_0.html
+・行政区域データ（2026年1月1日）を使用し、地点の属する都道府県・市区町村を付与しました。海岸付近では近接する区域を使用した地点があります。
+  https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html
+
+国土数値情報の各データには、それぞれの詳細ページに示されたオープンデータ利用規約が適用されます。
+https://nlftp.mlit.go.jp/ksj/other/agreement_01.html
+https://creativecommons.org/licenses/by/4.0/deed.ja
+
+都道府県と一部の市区町村には、デジタル庁「アドレス・ベース・レジストリ」をもとに株式会社 Geolonia が作成した「Geolonia 住所データ」の代表座標を使用しました（CC BY 4.0）。該当地点を抽出し、本作の検索用形式に変換しています。
+https://github.com/geolonia/japanese-addresses-v2
+https://dataset.address-br.digital.go.jp/
+
+観光地・史跡等には Wikidata の構造化データ（CC0）を使用しました。日本語名・位置を抽出し、日本の行政区域への照合、重複整理、一部の別名追加を行っています。
+https://www.wikidata.org/wiki/Wikidata:Licensing
+https://creativecommons.org/publicdomain/zero/1.0/deed.ja
+
+町字の検索には、デジタル庁「アドレス・ベース・レジストリ」の全国町字マスターおよび各都道府県の町字マスター位置参照拡張を使用しました。2026年11月24日取得。代表座標がある町字を市区町村別に抽出・圧縮しています。町字の代表点は個別建物の玄関や番地を表すものではありません。
+https://dataset.address-br.digital.go.jp/documents/b80e77a0e2d24e5692be4af885eb3de7/about
+https://dataset.address-br.digital.go.jp/search
+
+駅名に付けられた鉄道会社の照合には、上記の国土数値情報「鉄道データ」の運営会社を使用しました。
+
+神戸駅北口の駅舎と広場の配置は神戸市「神戸駅前広場再整備基本計画」、玄関・歩道位置は © OpenStreetMap contributors を参照しました。
+北口の駅舎は、同資料と外観をもとに制作した概略モデルです。壁、時計、駅名のテクスチャは本作のために制作しました。
+https://www.city.kobe.lg.jp/a36648/shise/kekaku/kensetsukyoku/ekimae_miryoku/kobe/kihonkeikaku.html
+https://www.openstreetmap.org/node/5156973996
+https://www.openstreetmap.org/way/836149471
+https://www.openstreetmap.org/copyright
+
+周辺の道路中心線の出典は国土地理院（地理院タイル）です。
+https://github.com/gsi-cyberjapan/vector-tile-experiment
+https://maps.gsi.go.jp/development/ichiran.html
+
+札幌駅南口、金沢駅鼓門、高松駅前広場、石垣市役所前の位置・名称は自治体の公開情報を参照しました。
+https://www.city.sapporo.jp/kensetsu/stn/doroshiryo/hiroba/02_sapporoekiminamiguchi.html
+https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shokogyoshinkoka/gyomuannai/3/28758.html
+https://fc.my-kagawa.jp/location/107/
+https://www.city.ishigaki.okinawa.jp/access/index.html
+
+駅前の視点データは © OpenStreetMap contributors の駅舎外形、入口、歩行者広場・歩道を加工したものです（ODbL）。2026年11月24日取得。stationApproaches.txt の視点・注視座標を駅代表点と照合して使用しています。
+https://www.openstreetmap.org/copyright
+札幌 https://www.openstreetmap.org/way/431632685
+金沢 https://www.openstreetmap.org/node/6201257217
+高松 https://www.openstreetmap.org/way/89183924
+石垣 https://www.openstreetmap.org/way/1002461408
+東京駅丸の内中央口 https://www.openstreetmap.org/node/12159810372
+丸の内駅前広場 https://www.openstreetmap.org/way/23840805
+
+上記以外の駅でも、駅名が明記された入口ノードと、そのノードを共有する地上の歩道を OpenStreetMap（QLever 公開スナップショット）で確認しました。国土数値情報の同名駅の代表点と照合し、採用地点の原典IDを Tools/JapanPlaces/station_approach_sources.tsv に記載しています。
+https://qlever.dev/osm-planet
+https://www.openstreetmap.org/copyright
+
+PLATEAUの建物が表示されない場所の建物外形は、国土地理院最適化ベクトルタイルの建築物ポリゴンを加工して作成しています。高さは地物種別による推定で、窓や屋根は描画上の表現です。
+https://github.com/gsi-cyberjapan/optimal_bvmap
+
+金沢駅兼六園口の鼓門は金沢市の駅東広場施設資料（高さ13.7m、屋根幅24m、通路幅7.5m）と © OpenStreetMap contributors の位置を基に制作した概略モデルです。
+https://www4.city.kanazawa.lg.jp/material/files/group/78/kanazawaekipdf1.pdf
+https://www4.city.kanazawa.lg.jp/material/files/group/15/27houkokusyo.pdf
+https://www.openstreetmap.org/node/6201257217
+
+高松駅東口は、かがわフィルムコミッションの高松駅外観資料と © OpenStreetMap contributors の駅舎位置を基に制作した概略モデルです。東口のガラス面・駅名・時計・スマイル表示は独自に描画しています。
+https://fc.my-kagawa.jp/location/107/
+https://www.openstreetmap.org/way/59806646
+
+自然景観の視点は国土地理院の空中写真から読み取った概略位置です。摩周湖は第一展望台から湖面へ、砥峰高原はとのみね自然交流館前から池・草原へ視線を向けています。
+https://maps.gsi.go.jp/development/ichiran.html
+https://www.visit-hokkaido.jp/spot/detail_10052.html
+https://www.kamikawa-navi.jp/guide/spot/2218
+
+滝の位置・河川の流向・展望地点は © OpenStreetMap contributors の滝ノード、河川・遊歩道の線形、現地資料を基にしています。個別に再現する4地点の落差は下記の資料に基づき、水の幅は銚子大滝以外では概略です。水量や季節の流況は表現上の近似です。熊野は地図の代表地点と観瀑写真を基に滝の位置を概算しています。
+豊岡市・八反の滝（日高神鍋観光協会、約24m） https://hidaka.kannabe.info/tourist_spots/
+https://www.openstreetmap.org/node/6549191708
+神戸市・布引の滝の雄滝（国土交通省近畿地方整備局、約43m・5段） https://www.kkr.mlit.go.jp/river/oyakudachi/qgl8vl0000000fne-att/sarasa84.pdf
+https://www.openstreetmap.org/node/4004596253
+十和田市・銚子大滝（青森県、高さ7m・幅20m） https://www.pref.aomori.lg.jp/soshiki/kotsu/ka-renkei/files/towadako.oirase.pdf
+https://www.openstreetmap.org/node/7294281693
+熊野市・布引の滝（三重県観光連盟、上から12m・3.5m・7.7m・29.1mの4段） https://www.kankomie.or.jp/spot/1693
+https://www.openstreetmap.org/way/59236139
+https://commons.wikimedia.org/wiki/File:Nunobiki-no-taki_mie.jpg
+
+神戸駅北口広場の舗装表現に「Granite Tile 04」のカラー・法線・表面特性マップを使用しています。Amal Kumar / Poly Haven、CC0。
+https://polyhaven.com/a/granite_tile_04
+
+京都駅烏丸口と周辺の建物は、国土交通省「3D都市モデル（Project PLATEAU）京都市（2025年度）」の下京区・南区の建築物形状と外観画像を抽出して座標・形式を変換しています。
+https://www.geospatial.jp/ckan/dataset/plateau-26100-kyoto-shi-2025
+駅前の地形はPLATEAU配信地形（国土地理院・Mapterhorn等）の楕円体高を補間し、国土地理院「全国最新写真（シームレス）」を切り出して重ねました。
+https://tile.plateauview.mlit.go.jp/terrain/layer.json
+https://maps.gsi.go.jp/development/ichiran.html#seamlessphoto
+駅前広場の視点は、京都駅ビルの案内と © OpenStreetMap contributors の歩道位置を参照しています。
+https://www.kyoto-station-building.co.jp/guidemap/
+https://www.openstreetmap.org/way/536429007
+https://www.openstreetmap.org/way/1583096074
+
+芝生・草原・露岩・岩屑地の分類と、道路・水面・建物の除外には OpenFreeMap が配信する OpenMapTiles のベクトル地図を使用しています。
+地図データ © OpenStreetMap contributors（ODbL 1.0） https://www.openstreetmap.org/copyright
+配信 OpenFreeMap https://openfreemap.org/　スキーマ © OpenMapTiles https://openmaptiles.org/docs/schema/
+京都駅周辺では 2026-11-22 版のタイル 14/14370/6490 を同梱しています。配信されたPBFをgzip圧縮したものです。
+https://tiles.openfreemap.org/planet/20261122_124456_pt/14/14370/6490.pbf
+データのライセンス https://opendatacommons.org/licenses/odbl/1-0/
+
+全国の各都道府県を代表する駅47地点には、駅座標を含むズーム14の元タイル（OpenFreeMap、2026年11月22日版）を同梱しました。建物外形、森林・草地・岩場の分布と、水面・道路等の除外に利用しています。ファイル名の「14-X-Y」が元データのズームとタイル座標です。
+配信元 https://tiles.openfreemap.org/planet/20261122_124456_pt/{z}/{x}/{y}.pbf
+地図データ © OpenStreetMap contributors（ODbL 1.0） https://www.openstreetmap.org/copyright
+スキーマ © OpenMapTiles https://openmaptiles.org/docs/schema/　配信 OpenFreeMap https://openfreemap.org/
+樹木一本ずつの位置、地図に記録されていない建物の高さ・外装、思い出の季節による植生の色は、作品内で表現したものです。
+到着地点の路面・広場・地表の近景には、国土地理院「全国最新写真（シームレス）」ズーム18を地理座標に合わせて投影し、色調を加工しています。
+https://maps.gsi.go.jp/development/ichiran.html#seamlessphoto
+高精細な航空写真が提供されている地域では、国土交通省 Project PLATEAU「PLATEAU-Ortho」ズーム19も地形に重ねています。
+https://docs.plateauview.mlit.go.jp/datasets/ortho/
+樹木・芝・岩の設置標高には国土交通省 PLATEAU VIEW 配信地形を使用しています。東尋坊、梅小路公園、白谷雲水峡周辺は該当する地形タイルも同梱しています。
+https://tile.plateauview.mlit.go.jp/terrain/layer.json
+建物モデルの地区選択には国土交通省 PLATEAU 配信サービス「全国の建築物モデル」の地区索引を使います。
+https://docs.plateauview.mlit.go.jp/datasets/3d-tiles/
+明治神宮の大鳥居の寸法は明治神宮の境内案内、鳥居と参道の位置は © OpenStreetMap contributors を参照しました。鳥居のモデルは本作品で作成しています。
+https://www.meijijingu.or.jp/guide/
+https://www.openstreetmap.org/way/469908912
+大阪駅の駅前では、国土交通省 Project PLATEAU「3D都市モデル 大阪市（2025年度）」北区の建築物の詳細タイル5点を同梱し、元の地理座標で表示しています。
+https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/27127-bldg-maxlod3-2025/tileset.json
+
+季節の地域表現は、気象庁「2020年平年値」第5版（統計期間1991〜2020年）の地上気象観測・アメダス・生物季節観測データを作品用に加工しています。全国328地点の月別の積雪5cm以上の日数と降雪3cm以上の日数、および58地点の桜の満開平年日を抽出し、近傍の観測点から補間して雪と桜の演出に使用しています。
+https://www.data.jma.go.jp/stats/data/mdrr/normal/index.html
+
+桜の個体位置（CherryTrees.txt）は © OpenStreetMap contributors、Open Database License (ODbL) 1.0。2026年11月26日取得。natural=tree でサクラ属・品種等が特定された地点を選び、国土交通省「国土数値情報 行政区域データ（2026年）」で国内を抽出しています。各行は元の OSM ノード ID、経度、緯度です。
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html
+京都・梅小路公園の芝生広場周辺には、公益財団法人京都市都市緑化協会の「芝コース」案内と地図上の広場外周（OSM way 370376532）から推定した植栽を加えています。ほかに樹種の情報がない地域では、地図上の林と芝地・道が接する範囲の一部を、季節を表す桜として描いています。これらの木の一本ごとの位置・樹種は景観上の推定です。
+https://www.kyoto-ga.jp/umekouji/facilities/pdf/map_course_03.pdf
+https://www.openstreetmap.org/way/370376532
+
+京都駅烏丸口の外壁テクスチャ KarasumaFront.jpg は、京都タワーと駅前広場から撮影された以下の写真を建物の壁面ごとに切り出し、透視補正し、アトラスにまとめたものです。加工したテクスチャは CC BY-SA 4.0。原写真のうち Zairon、Another Believer 撮影分は CC BY-SA 4.0、MaedaAkihiko 撮影分は CC0 1.0 です。
+Zairon, “Kyoto Kyoto Tower Blick auf den Hauptbahnhof 2”, “Kyoto Kyoto Tower Blick auf den Hauptbahnhof 3”, “Kyoto Kyoto Tower Panoramablick 25”
+https://commons.wikimedia.org/wiki/File:Kyoto_Kyoto_Tower_Blick_auf_den_Hauptbahnhof_2.jpg
+https://commons.wikimedia.org/wiki/File:Kyoto_Kyoto_Tower_Blick_auf_den_Hauptbahnhof_3.jpg
+https://commons.wikimedia.org/wiki/File:Kyoto_Kyoto_Tower_Panoramablick_25.jpg
+Another Believer, “Kyoto Tower, Nov. 2019 - 09”
+https://commons.wikimedia.org/wiki/File:Kyoto_Tower,_Nov._2019_-_09.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+MaedaAkihiko, “Kyoto-STA Central” （CC0 1.0）。烏丸口西側のガラス面と入口に使用。
+https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+テーマパークの展望地点はOpenStreetMapの園路・広場と各園の案内図を参照。園内の地形と建物には展示共通の地図データを使用。
+© OpenStreetMap contributors — https://www.openstreetmap.org/copyright
+OpenFreeMap（OpenMapTiles形式）園周辺の地図タイル、2026-11-22版 — https://openfreemap.org/
+USJ — https://www.usj.co.jp/web/ja/jp/service-guide/parkmap
+東京ディズニーランド — https://www.tokyodisneyresort.jp/tdl/map.html
+東京ディズニーシー — https://www.tokyodisneyresort.jp/tds/map.html

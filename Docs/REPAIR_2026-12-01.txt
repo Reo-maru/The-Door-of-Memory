@@ -1,0 +1,56 @@
+記憶の扉 — 修正・検証記録
+日付：2026-12-01
+対象：Unity 6000.4.3f1 / Assets/Scenes/demo2.unity
+
+確認された主な原因と修正
+・旧録音APIが使用するDoorConversationSession.Cue等と、新しい場所＋情景入力処理が
+  同じ状態定義になっていませんでした。保存済み音声アセットのCue数値を維持して整合を取りました。
+・PCの会話にもQuest用の音声出力条件がかかっていました。体験モードごとに条件を分けました。
+・録音、ぴーちゃんだけの表示、PCの気球操作、Questの会話処理が共存するように調整しました。
+・既存のボタン接続を診断・再読込し、必要な場合だけ修復するEditorメニューを追加しました。
+  Tools > Memory Demo > Repair
+
+API設定の移行
+共有SceneとCesium設定の鍵を未追跡のローカルJSONへ退避する構成に変更しました。
+Assets/StreamingAssets/MemoryDoorSecrets.local.json
+元のSceneと.metaはローカルにバックアップし、保存にはUnity Editor APIを使います。
+鍵をGitHubへ載せるための処理ではありません。Gitで受け取ったPCには別途JSONをコピーします。
+展示PCではcredentials配列も含めてJSONを丸ごとコピーしてください。詳しくはREADME.mdのAPI設定を参照。
+
+このMacのUnity Editorで確認した結果
+PCの実検索・往復テスト：36項目に合格。
+・初期状態では街を非表示。
+・ナビゲーター会話から実際の渋谷検索へ進む。
+・準備された街へ入場し、現実側の待機表示へ戻る。
+・同じ街へ再入場し、追加シーンを再読込してリスタートする。
+・気球の移動と街・ドアの座標追従を確認。
+
+Play中のAPI設定検証：合格。
+・Googleキー解決対象2件。
+・Google 3D Tilesの実行時URL解決対象1件。
+・Cesiumの実行時server参照4件。
+・ローカル設定の常駐ホスト1個。
+・共有assetのキー欄は空欄を維持。キーの値をConsoleへ出力しません。
+
+巨大原本の保管・復元テスト：9項目に合格。
+・分割境界をまたぐ復元、同一.metaの保持、異なる既存ファイルの上書き拒否。
+・分割片の破損・欠落・原本チェックサム不一致・不正パスの検出。
+・6,543,893,264バイトの大阪FBXと2,861バイトの.metaを全量読み戻し、SHA-256一致を確認。
+・合計5,693,527,574バイトの圧縮原本を4分割。元のFBXと.metaは変更していません。
+  Tools/RepositoryTransfer/README.txtを参照。
+
+残っている警告と未検証範囲
+・既存の非推奨API警告が15件あります。今回のコンパイル停止とは別の警告です。
+・TouchDesignerが接続されていない場合のOSC警告があります。
+・一部の国土地理院画像タイルが404を返しました。展示地点で背景画像の表示を確認してください。
+・Quest 3の実写パススルー、T265の実扉回転・通過、Windowsの日本語音声認識は実機未検証です。
+  展示PCでの機器接続・校正・音声の入出力確認が必要です。
+
+再確認メニュー
+・Tools > Memory Demo > PC Experience > Run Live PC Round Trip
+・Tools > Memory Demo > Project > Validate Local API Settings
+・Play開始後：Tools > Memory Demo > Project > Verify Local API Settings In Play
+・Python：python3 -m unittest discover -s Tools/RepositoryTransfer -p "test_*.py" -v
+
+Unityの生成キャッシュ、ビルド出力、作業バックアップ、ローカルJSONはGit対象外です。
+本体のAssets・Packages・ProjectSettingsと必要な.metaは保持し、大容量の通常素材にはGit LFSを使います。

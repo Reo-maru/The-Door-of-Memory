@@ -1,0 +1,108 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>既存ボタンの2接続を維持し、場所検索の通知から案内を進行します。</summary>
+public class DemoFlowController : MonoBehaviour
+{
+    public PlaceSearchMover mover;
+    public MemoryTextInterpreter interpreter;
+    public MemoryGuideController guide;
+    public Button searchButton;
+    [Min(0)] public float minimumArrivalWait = 2;
+    [Min(1)] public float maximumArrivalWait = 8;
+    private string memory;
+    private MemoryEffectController.TimeStyle time;
+    private MemoryMoodController.MoodStyle mood;
+    private bool arrived;
+    private float arrivedAt;
+    private float stableSince = -1;
+    private float nextPoll;
+    private bool previousInteractable;
+    private bool ownsButton;
+
+    private void OnEnable()
+    {
+        if (mover == null || guide == null || interpreter == null) return;
+        mover.OnSearchStarted += SearchStarted;
+        mover.OnPlaceFound += PlaceFound;
+        mover.OnMoveStarted += MoveStarted;
+        mover.OnMoveCompleted += MoveCompleted;
+        mover.OnSearchFailed += Failed;
+        guide.OnHidden += GuideHidden;
+    }
+
+    private void SearchStarted(string query)
+    {
+        memory = interpreter.memoryInput != null ? interpreter.memoryInput.text : "";
+        time = interpreter.timeController.timeStyle;
+        mood = interpreter.moodController.moodStyle;
+        arrived = false;
+        stableSince = -1;
+        if (searchButton != null && !ownsButton)
+        {
+            previousInteractable = searchButton.interactable;
+            ownsButton = true;
+            searchButton.interactable = false;
+        }
+        guide.Begin();
+    }
+
+    private void PlaceFound(string place) => guide.SetIntroduction(place, memory, time, mood);
+    private void MoveStarted() => guide.SetLoading("記憶の場所へ移動しています…");
+    private void MoveCompleted()
+    {
+        arrived = true;
+        arrivedAt = Time.unscaledTime;
+        nextPoll = 0;
+        guide.SetLoading("景色を整えています…");
+    }
+
+    private void Update()
+    {
+        if (!arrived || !guide.IsVisible || Time.unscaledTime < nextPoll) return;
+        nextPoll = Time.unscaledTime + 0.5f;
+        float elapsed = Time.unscaledTime - arrivedAt;
+        float progress = 0;
+        // 現在の視野の推定値。100%を街全体のロード完了とは扱いません。
+        try { if (mover.surfaceTileset != null) progress = mover.surfaceTileset.ComputeLoadProgress(); }
+        catch { /* 取得不能なら経過時間で探索へ進む */ }
+        if (progress >= 95)
+        {
+            if (stableSince < 0) stableSince = Time.unscaledTime;
+        }
+        else stableSince = -1;
+        if (elapsed >= maximumArrivalWait ||
+            (elapsed >= minimumArrivalWait && stableSince >= 0 && Time.unscaledTime - stableSince >= 1))
+        {
+            arrived = false;
+            guide.FinishWhenReady();
+        }
+    }
+
+    private void Failed(string message)
+    {
+        arrived = false;
+        guide.ShowFailure(message);
+    }
+
+    private void GuideHidden()
+    {
+        arrived = false;
+        if (ownsButton && searchButton != null) searchButton.interactable = previousInteractable;
+        ownsButton = false;
+    }
+
+    private void OnDisable()
+    {
+        if (mover != null)
+        {
+            mover.OnSearchStarted -= SearchStarted;
+            mover.OnPlaceFound -= PlaceFound;
+            mover.OnMoveStarted -= MoveStarted;
+            mover.OnMoveCompleted -= MoveCompleted;
+            mover.OnSearchFailed -= Failed;
+        }
+        if (guide != null) { guide.OnHidden -= GuideHidden; guide.HideImmediately(); }
+        GuideHidden();
+    }
+}

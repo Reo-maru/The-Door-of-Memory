@@ -1,0 +1,24 @@
+ぴーちゃんと実物ドアの展示：更新ZIPの適用方法
+
+対象：Graduationwork_Exhibition_2026-11-19.zipから展開したプロジェクト。
+この更新ZIPだけでは起動できません。前回の音声追加の内容も含む累積更新です。
+
+1. 展示PCのUnityを閉じ、既存のGraduationworkを別名でコピーして保管します。
+2. PichanDoor_Exhibition_Update_2026-11-19.zipを別の場所に「すべて展開」します。
+3. 展開したGraduationworkの中身を、既存Graduationworkへコピーします。
+   Assetsは既存Assetsへ統合し、同名ファイルを置き換えます。.metaもコピーします。
+   既存Assetsの中にもう一つAssetsを作る配置は誤りです。
+4. Unity Hubから既存プロジェクトを開き、Assets/Scenes/demo2.unityを開きます。
+
+初期状態は「実物ドアモード」です。UIは隠れ、ぴーちゃんとの音声会話で進みます。
+WindowsのQuest Link、T265ブリッジ、マイクを準備し、ドアを校正してから使います。
+スタッフ用操作パネルはGameビューのF2で開閉できます。
+
+PCだけで先に確認する場合は、Playを止めた状態で
+Tools > Memory Demo > PC Experience > Setup PC Experience Mode
+を選んで保存してからPlayしてください。
+
+詳細：Docs/PICHAN_DOOR_EXHIBITION_JA.txt
+初回導入：Docs/EXHIBITION_PC_SETUP_JA.txt
+今回の更新には保存済みDemo2が含まれます。
+展示PC側で配置や設定を独自に変更していた場合は、保管したコピーと照合してください。

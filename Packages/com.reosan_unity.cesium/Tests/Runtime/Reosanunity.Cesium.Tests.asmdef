@@ -1,0 +1,11 @@
+{
+    "name": "Reosanunity.Cesium.Tests",
+    "references": [
+        "Reosanunity.Cesium"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": []
+}

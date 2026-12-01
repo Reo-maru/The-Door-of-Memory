@@ -1,0 +1,106 @@
+{
+  "source": "/Users/reo/Documents/Codex/2026-10-03/new-chat/outputs/pichan_meshy_vtuber/final/Pichan_Meshy_Blender_Working.blend",
+  "source_sha256": "6bb58113503fd6ccb6abeb5a1ebccdce751c1e3e3ecfa76b8e5db2131696bf1b",
+  "bones": 38,
+  "source_rig_reused": true,
+  "poses": {
+    "idle": {
+      "finite": true,
+      "max_edge_added_m": 0.026325251907110214,
+      "edges_added_over_5cm": 0,
+      "min": [
+        -0.4737701416015625,
+        -0.13720877468585968,
+        -2.654106901900377e-05
+      ],
+      "max": [
+        0.4957214593887329,
+        0.48013949394226074,
+        1.6003741025924683
+      ]
+    },
+    "talk": {
+      "finite": true,
+      "max_edge_added_m": 0.023926906287670135,
+      "edges_added_over_5cm": 0,
+      "min": [
+        -0.48742517828941345,
+        -0.13720877468585968,
+        -2.654106901900377e-05
+      ],
+      "max": [
+        0.4957214593887329,
+        0.48013949394226074,
+        1.6001536846160889
+      ]
+    },
+    "knee_test": {
+      "finite": true,
+      "max_edge_added_m": 0.026325251907110214,
+      "edges_added_over_5cm": 0,
+      "min": [
+        -0.4737701416015625,
+        -0.12849794328212738,
+        -0.00011589544010348618
+      ],
+      "max": [
+        0.4957214593887329,
+        0.48013949394226074,
+        1.6003741025924683
+      ]
+    }
+  },
+  "materials": [
+    {
+      "from": "Principled BSDF",
+      "from_socket": "BSDF",
+      "to": "Material Output",
+      "to_socket": "Surface"
+    },
+    {
+      "from": "Image Texture",
+      "from_socket": "Color",
+      "to": "Principled BSDF",
+      "to_socket": "Base Color"
+    },
+    {
+      "from": "Separate Color",
+      "from_socket": "Blue",
+      "to": "Principled BSDF",
+      "to_socket": "Metallic"
+    },
+    {
+      "from": "Separate Color",
+      "from_socket": "Green",
+      "to": "Principled BSDF",
+      "to_socket": "Roughness"
+    },
+    {
+      "from": "Image Texture.001",
+      "from_socket": "Color",
+      "to": "Separate Color",
+      "to_socket": "Color"
+    },
+    {
+      "from": "Normal Map",
+      "from_socket": "Normal",
+      "to": "Principled BSDF",
+      "to_socket": "Normal"
+    },
+    {
+      "from": "Image Texture.002",
+      "from_socket": "Color",
+      "to": "Normal Map",
+      "to_socket": "Color"
+    }
+  ],
+  "weights_repaired": 0,
+  "fbx": "/Users/reo/Documents/Create/Graduationwork/Assets/Characters/PichanNavigator/Pichan_Navigator.fbx",
+  "blend": "/Users/reo/Documents/Create/Graduationwork/ArtSource/PichanNavigator/Pichan_Navigator_Rigged.blend",
+  "limitations": [
+    "No facial blendshapes or lip sync",
+    "No full five-finger rig",
+    "Hair follows existing skin weights; no secondary physics",
+    "Generic rig and authored clips; not a retargeted Humanoid avatar"
+  ]
+}

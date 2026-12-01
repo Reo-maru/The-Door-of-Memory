@@ -1,0 +1,104 @@
+ぴーちゃん録音音声の導入・確認
+更新：2026-11-19
+
+最新の展示設定では初期UIを隠しています。実物ドアモードは近づくと会話を開始し、
+スタッフ用の「会話をはじめる」等はPCのF2から利用できます。
+操作案内はPICHAN_DOOR_EXHIBITION_JA.txtを参照してください。
+
+現在の状態
+指定された「記憶の扉 オーディオ 抽出_1.wav」～「_23.wav」の23本を取り込みました。
+Demo2に録音音声ライブラリとAudioSourceを接続し、保存・再読込済みです。
+MemoryWorldの読み込みやドア通過判定、既存検索ボタンの接続は維持しています。
+
+使い方
+Assets/Scenes/demo2.unityを開いてPlayし、「会話をはじめる」を押します。
+PCモードでも録音音声が流れます。文字入力で場所・思い出・「はい」を返答できます。
+Windowsでマイクを使う場合は、従来どおり既定の入力デバイスと日本語音声認識を設定します。
+今回の録音再生のために、Pythonや音声認識ライブラリを展示PCへ入れる必要はありません。
+
+自動再生する場面とファイル番号
+場所の質問       01
+思い出の質問     02
+街の準備中       03 → 04 → 06 → 05
+準備完了         10 → 11（実物ドア・PC共通）
+街へ入った直後   実物ドア：12 → 13 / PC：13
+待機画面へ帰還   15 → 16
+
+12本を8種類の場面に割り当てています。
+PCモードでは、実物の歩行を促す12番を再生しません。
+準備完了や「はい」への返答だけで街へ入ることはありません。
+ドア通過またはPCの「街へ入る」で入場します。
+途中で返答・入退場した場合は、前の台詞を停止して次の音声へ切り替えます。
+再生中とクリップの切れ目はマイク受付を止め、終了後も0.7秒以上間を空けます。
+ぴーちゃんの既存の会話アニメーションを再生状態に同期しています。音素ごとの口パクではありません。
+
+今回自動再生しない音声
+07・08・09・14・17～23は、音声素材として同じフォルダに保管しています。
+07の進捗表現、09の追加質問、14の探索中の案内、17～23の感情別反応などは、
+対応する会話分岐を作らずに再生すると体験内容と食い違うため、現状の自動再生に含めていません。
+全23本の台詞一覧：ArtSource/PichanVoice/VOICE_LIST_JA.txt
+文字起こしはMac内の音声認識による確認用です。原音を正として扱ってください。
+
+録音にない案内
+場所・思い出の読み返しと「はい／やり直し」の確認、検索失敗時の再試行、
+帰還後の返答を聞き直す案内は、従来のWindowsの読み上げを使用します。
+Windows以外では、これらの未収録の台詞は字幕で表示します。
+入力された場所名・思い出は確認画面に残るため、録音に置き換わって消えることはありません。
+同じ声で全てを案内する場合は、確認・再試行・再入場の選択肢の録音を追加できます。
+
+データの配置
+Unity用音声：Assets/Audio/PichanVoice/Pichan_01.wav ～ Pichan_23.wav
+割り当て：Assets/Audio/PichanVoice/PichanVoiceLibrary.asset
+原音コピー：ArtSource/PichanVoice/Originals
+変換記録とハッシュ：ArtSource/PichanVoice/ImportManifest.json
+初期割り当て表：ArtSource/PichanVoice/CueMapping.json
+原本のiCloud上のファイルは変更していません。
+
+元音声は48kHz・モノラル・32bit floatです。
+Unity用コピーは48kHz・モノラル・PCM16にし、全体へ同じ+10dBを適用しました。
+長さ・再生速度は変えておらず、全23本でクリッピングがないことを確認しています。
+UnityではPCM・Decompress On Load・事前ロードに設定しています。
+録音はプロジェクト内に含まれ、再生時にiCloudや外部音声サービスへアクセスしません。
+街と場所検索のネット接続は従来どおり必要です。
+
+音量・割り当てを変更する場合
+Playを止め、HierarchyのDoor Navigator Controllerを選択します。
+AudioSourceのVolumeを下げると案内音声だけの音量を調整できます。
+音声は2D再生で、ドアとの距離による音量減衰を使用していません。
+PichanVoiceLibrary.assetのLinesで、各CueのClipsを並べ替え・差し替えできます。
+変更後は保存してください。通常のSetup再実行では既存の割り当てを上書きしません。
+
+Editorメニュー
+Tools > Memory Demo > Voice > Setup Recorded Pichan Voice
+  未接続のDemo2へ自動接続します。保存済みSceneのバックアップを作成します。
+Tools > Memory Demo > Voice > Validate Recorded Pichan Voice
+  23本と参照、既存検索ボタンを確認します。
+Tools > Memory Demo > Voice > Run Recorded Voice Tests
+  Playに入り、音声を再生して出力・割込・マイク排他・アニメーションを検証します。
+
+展示PCへの追加更新
+前回のGraduationwork_Exhibition_2026-11-19.zipには今回の音声は入っていません。
+音声追加ZIPは、前回ZIPから展開したプロジェクトに適用する差分です。
+1. 展示PCのUnityを閉じ、既存Graduationworkを別名でコピーして保管します。
+2. 音声追加ZIPを別の場所に展開します。
+3. 中のGraduationworkの中身を、既存Graduationworkへコピーし、同名ファイルを置き換えます。
+   AssetsはAssetsへ統合します。.metaもコピーしてください。
+   既存Assetsの中に新たなAssetsフォルダを作る配置は誤りです。
+4. Unity Hubから既存プロジェクトを開き、demo2でPlayします。
+更新には保存済みDemo2が含まれます。展示PC側で独自に変更した設定がある場合は、
+保管したコピーと照合してください。変更前のMac側SceneもMemoryDemoBackupsに残しています。
+
+確認結果
+MacのUnity 6000.4.3f1で録音再生・割込・マイク排他・アニメーションなど39項目に合格。
+既存会話16項目も合格。詳細：ArtSource/PichanVoice/Verification.txt
+PCの街への往復・リスタート結果：ArtSource/PCExperience/LiveVerification.txt
+Windowsの実際のマイク・出力デバイス、Questヘッドホンでの音量と回り込みは未検証です。
+
+実装
+DoorNavigatorVoice.cs：録音の連続再生と停止。未収録の台詞は従来のWindows読み上げ。
+DoorConversationSession.cs：会話の状態と音声の役割を分離。
+PichanVoiceLibrary.cs：役割ごとのAudioClip配列。利用者の入力文字から音声を推測しません。
+PichanVoiceBuilder.cs：Unity Editor APIでImporter・ライブラリ・Sceneの参照を設定。
+
+Unity AudioSource API：
+https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiosource

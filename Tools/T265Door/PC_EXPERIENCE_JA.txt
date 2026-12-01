@@ -1,0 +1,70 @@
+PCだけで体験する「記憶の扉」 / Demo2
+2026-11-12
+
+使い方
+1. UnityでAssets/Scenes/demo2.unityを開き、Playします。
+   PC体験モードを設定済み。Quest、T265、ドア校正は不要です。
+   待機画面に指定モデルのPichanを表示します。
+2. 右の「会話をはじめる」を押します。
+3. 場所を文字入力して「返答を送る」。続けて思い出を入力して送信します。
+   現在のPLATEAUデータは渋谷周辺です。まず「渋谷スクランブル交差点」でお試しください。
+4. ナビゲーターの確認に「はい」と返答すると、従来の場所検索と街の準備が始まります。
+   「やり直し」で場所から聞き直します。Enterは改行、送信はボタンです。
+5. 街の準備が終わり、上の「街へ入る」が押せるようになったらクリックします。
+   読み込み途中の街は表示せず、準備完了だけで自動入場することもありません。
+6. 街ではWASD / 矢印キーで近くを移動し、右ドラッグで見回します。
+   画面上の「PC操作を開く」かF2で操作パネルを開くと、移動を一時停止します。
+7. 上の「待機画面へ戻る」またはEscで待機画面に戻ります。
+   街を隠し、Pichanと「おかえりなさい」の会話に戻ります。
+8. 同じ街なら「街へ入る」で再入場できます。再検索はしません。
+   「会話をはじめる」または「別の場所」という返答で、新しい場所を相談できます。
+   新しい会話を始めた時点で、前回の街への入場を止めます。
+
+左側から場所・記憶を直接入力して検索する方法も残しています。
+リスタートはシーンを再ロードし、待機画面・入力・取得物を初期化します。
+入力パネルを閉じても、上の入退場ボタンとパネルを開くボタンは残ります。
+このPCモードの待機画面は仮想画面です。実写パススルー映像ではありません。
+
+音声
+PCモードの初期入力は文字です。Macだけでも一連の体験ができます。
+Windowsでは「マイクで返答」を押すと、既定のPCマイクで会話を進められます。
+Quest/T265やドア付近の位置判定はPCモードには要求しません。
+Windowsの日本語音声認識・マイク許可・SAPI音声は別途必要です。
+Windowsの実マイク・読み上げはこのMacでの検証には含めていません。
+
+街の表示・操作
+・場所検索と地形・建物の配信には、既存と同じネット接続とAPI設定が必要です。
+・到着時は地形から1.65mの既存設定を使用します。
+・PCの散策は、到着時の高さを維持する半径20m・速度1.8m/秒の簡易移動です。
+  坂への追従や建物・壁への衝突判定はありません。必要ならPC Experienceで距離を調整できます。
+・Quest用の頭位置やドア校正を、PCのキー入力で書き換えることはありません。
+・PCモード中はT265受信・Questカメラ・AR Session・風の送信コンポーネントを休止します。
+  Play終了で元のScene設定へ戻ります。
+
+実物ドアのQuestモードへ切り替える
+Playを止めて、Tools > Memory Demo > PC Experience > Use Physical Quest And T265 Mode。
+Sceneにモードを保存します。次のPlayでは従来どおりパススルー・校正・実物ドア通過を使います。
+戻す場合は同じメニュー内のSetup PC Experience Modeを実行してください。
+モードはPlay前に選んでください。InspectorでのPlay中の変更は反映しません。
+
+生成と検証
+Tools > Memory Demo > PC Experience
+・Setup PC Experience Mode：PC用表示・モデル用カメラ・入退場ボタンを自動生成し保存。
+・Validate PC Experience：ボタン、カメラ、既存接続を検証。
+・Run PC Admission Tests：準備不足・二重入場・実物ドアモードでの入場拒否などを検証。
+・Run Live PC Round Trip：保存済みDemo2で、実際に渋谷を検索して一往復を検証します。
+  テスト用の場所と記憶を使います。既存の地図APIへの通信が発生します。
+  終了時はPlayを停止し、テスト入力を破棄します。
+
+主なファイル
+Assets/Scripts/DesktopExperience.cs：PC入退場、Pichan表示、移動・見回し。
+Assets/Editor/DesktopExperienceBuilder.cs：Editor APIで配置とモード切り替え。
+Assets/Editor/DesktopExperienceTests.cs：入場条件・実際の一往復の検証。
+TrackedDoorPortal / DoorNavigatorController / DoorConversationSessionにはPC用の分岐を追加。
+ApplyFromText → SearchAndMoveという既存の検索ボタンの接続は維持しています。
+
+バックアップと結果
+Assets/Scenes/MemoryDemoBackups/demo2_BeforePCExperience.unity
+ArtSource/PCExperience/LiveVerification.txt
+ArtSource/PCExperience/Waiting.png / City.png / Returned.png
+Scene・PrefabのYAMLを直接編集せず、Unity Editor APIで保存しています。

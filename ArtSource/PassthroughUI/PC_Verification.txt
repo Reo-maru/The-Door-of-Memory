@@ -1,0 +1,30 @@
+PC操作UI / Demo2 / 2026-11-10
+Unity 6000.4.3f1 / macOS Editor
+
+実施済み
+・UnityのRuntime / Editor C#コンパイル成功。
+・Editor APIでDemo2に配置し保存。Scene / PrefabのYAML直接編集なし。
+・バックアップ: Assets/Scenes/MemoryDemoBackups/demo2_BeforePCControls.unity
+・PC初期表示、専用レイヤー、XR描画の分離、ボタンの保存済み接続を検証。
+・1920x1080 / 1280x720 / 1280x1024の入力・ボタンと閉じた後の再表示：33 Raycast確認PASS。
+・画面プレビューを描画し確認。案内と出典表示の重なりを修正。
+・会話16項目、ドア28項目の既存検証PASS。
+・Play Modeで保存済みボタンのOnClickを実際に呼ぶ統合検証：10項目PASS。
+  初期表示、開始、文字入力有効化、IME相当onSubmitで進行しない、場所返答、
+  空の連打、思い出返答、曖昧な確認で検索しない、やり直し、開閉・再表示。
+  検索要求を出す「はい」はこの統合検証では送っていません。
+・検証後はPlayを停止。テストの入力はSceneに保存していません。
+
+未検証・環境制約
+・Quest 3 / T265 / Windows音声認識・音声出力の実機接続。
+・日本語IMEの実際のOS入力操作（Enter誤送信を避ける配線は検証済み）。
+・新規場所検索から街を準備し、PCプレビューで表示する全工程。
+  プレビューは既存CityReadyとIsCovered、既存RenderTextureを参照。
+・Play中は外部機器未接続のOSC送信警告と既存地図画像の404ログを確認。
+  このUI変更ではDMX機器や地図データの接続設定を変更していません。
+
+画像
+PCControls_1920x1080.png
+PCControls_1280x720.png
+PCControls_1280x1024.png
+PCControls_Collapsed.png

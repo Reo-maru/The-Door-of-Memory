@@ -1,0 +1,145 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>既存ボタンの2接続を維持し、場所検索の通知から案内を進行します。</summary>
+public class DemoFlowController : MonoBehaviour
+{
+    public PlaceSearchMover mover;
+    public MemoryTextInterpreter interpreter;
+    public MemoryGuideController guide;
+    public Button searchButton;
+    public MemoryLoadingScreen loadingScreen;
+    [Min(0)] public float minimumArrivalWait = 2;
+    [Min(1)] public float maximumArrivalWait = 8;
+    private string memory;
+    private MemoryEffectController.TimeStyle time;
+    private MemoryMoodController.MoodStyle mood;
+    private bool arrived;
+    private float arrivedAt;
+    private float stableSince = -1;
+    private float nextPoll;
+    private bool previousInteractable;
+    private bool ownsButton;
+    private float lastDiagnosticTime;
+
+    private void OnEnable()
+    {
+        if (mover == null || guide == null || interpreter == null) return;
+        mover.OnSearchStarted += SearchStarted;
+        mover.OnPlaceFound += PlaceFound;
+        mover.OnMoveStarted += MoveStarted;
+        mover.OnMoveCompleted += MoveCompleted;
+        mover.OnSearchFailed += Failed;
+        guide.OnHidden += GuideHidden;
+        if (loadingScreen != null) loadingScreen.OnTransitionFinished += ReleaseButton;
+    }
+
+    private void SearchStarted(string query)
+    {
+        memory = interpreter.memoryInput != null ? interpreter.memoryInput.text : "";
+        time = interpreter.timeController.timeStyle;
+        mood = interpreter.moodController.moodStyle;
+        arrived = false;
+        stableSince = -1;
+        lastDiagnosticTime = -100;
+        if (searchButton != null && !ownsButton)
+        {
+            previousInteractable = searchButton.interactable;
+            ownsButton = true;
+            searchButton.interactable = false;
+        }
+        if (loadingScreen != null) loadingScreen.Begin(query);
+        guide.Begin();
+    }
+
+    private void PlaceFound(string place)
+    {
+        guide.SetIntroduction(place, memory, time, mood);
+        if (loadingScreen != null) loadingScreen.PlaceFound(place);
+    }
+    private void MoveStarted()
+    {
+        guide.SetLoading("記憶の場所へ移動しています…");
+        if (loadingScreen != null) loadingScreen.Moving();
+    }
+    private void MoveCompleted()
+    {
+        arrived = true;
+        arrivedAt = Time.unscaledTime;
+        nextPoll = 0;
+        guide.SetLoading("景色を整えています…");
+    }
+
+    private void Update()
+    {
+        if (!arrived || !guide.IsVisible || Time.unscaledTime < nextPoll) return;
+        nextPoll = Time.unscaledTime + 0.5f;
+        float elapsed = Time.unscaledTime - arrivedAt;
+        float progress = 0;
+        // 現在の視野の推定値。100%を街全体のロード完了とは扱いません。
+        try { if (mover.surfaceTileset != null) progress = mover.surfaceTileset.ComputeLoadProgress(); }
+        catch { /* 取得不能なら経過時間で探索へ進む */ }
+        if (loadingScreen != null && Time.unscaledTime - lastDiagnosticTime >= 5)
+        {
+            lastDiagnosticTime = Time.unscaledTime;
+            Debug.Log($"[MemoryLoading] Current view load: {progress:F1}% / arrival wait: {elapsed:F1}s", this);
+        }
+        if (loadingScreen != null) loadingScreen.ReportLoad(progress);
+        if (progress >= (loadingScreen != null ? 99.5f : 95f))
+        {
+            if (stableSince < 0) stableSince = Time.unscaledTime;
+        }
+        else stableSince = -1;
+        bool stable = elapsed >= minimumArrivalWait && stableSince >= 0 &&
+            Time.unscaledTime - stableSince >= (loadingScreen != null ? 2f : 1f);
+        if (stable || (loadingScreen == null && elapsed >= maximumArrivalWait))
+        {
+            arrived = false;
+            if (loadingScreen != null) loadingScreen.MarkReady();
+            guide.FinishWhenReady();
+        }
+        else if (elapsed >= maximumArrivalWait)
+        {
+            Failed("街の準備に時間がかかっています。リスタートしてもう一度お試しください。");
+        }
+    }
+
+    private void Failed(string message)
+    {
+        arrived = false;
+        if (loadingScreen != null) loadingScreen.ShowProblem(message);
+        guide.ShowFailure(message);
+    }
+
+    private void GuideHidden()
+    {
+        arrived = false;
+        if (loadingScreen != null && loadingScreen.IsBusy)
+        {
+            loadingScreen.FinishGuide();
+            return;
+        }
+        ReleaseButton();
+    }
+
+    private void ReleaseButton()
+    {
+        if (ownsButton && searchButton != null) searchButton.interactable = previousInteractable;
+        ownsButton = false;
+    }
+
+    private void OnDisable()
+    {
+        if (mover != null)
+        {
+            mover.OnSearchStarted -= SearchStarted;
+            mover.OnPlaceFound -= PlaceFound;
+            mover.OnMoveStarted -= MoveStarted;
+            mover.OnMoveCompleted -= MoveCompleted;
+            mover.OnSearchFailed -= Failed;
+        }
+        if (guide != null) { guide.OnHidden -= GuideHidden; guide.HideImmediately(); }
+        if (loadingScreen != null) loadingScreen.OnTransitionFinished -= ReleaseButton;
+        ReleaseButton();
+    }
+}

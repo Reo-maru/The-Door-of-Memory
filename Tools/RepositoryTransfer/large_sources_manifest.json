@@ -1,0 +1,41 @@
+{
+  "format": "memory-door-large-sources-v1",
+  "archive_format": "tar.gz",
+  "chunk_bytes": 1500000000,
+  "archive_bytes": 5693527574,
+  "archive_sha256": "7506c51e68052216fcd67ba94236cfed7cf7e44531852b0c64fe9f35f360d00e",
+  "files": [
+    {
+      "path": "Assets/Osaka_Land/fbxOsaka.fbx",
+      "bytes": 6543893264,
+      "sha256": "7fbf745bf848f349a6a0835a0b6a7cccb9e40c5fccf5d6c58cfd2ef35a972a7a"
+    },
+    {
+      "path": "Assets/Osaka_Land/fbxOsaka.fbx.meta",
+      "bytes": 2861,
+      "sha256": "c666e761f89b1258d605b2989ac232cb1c77ff3ed463e273f4b9d74103ae7866"
+    }
+  ],
+  "parts": [
+    {
+      "name": "MemoryDoor_LargeSources.tar.gz.part0001",
+      "bytes": 1500000000,
+      "sha256": "c8f76137cf078fab251af8e1e294499665da3020c1827b4d5b0762216a4ccb8a"
+    },
+    {
+      "name": "MemoryDoor_LargeSources.tar.gz.part0002",
+      "bytes": 1500000000,
+      "sha256": "c6214c0397e6213d6f5f9c10b1a26d9b027ba0a26f52dc00ee761163ff0bdf33"
+    },
+    {
+      "name": "MemoryDoor_LargeSources.tar.gz.part0003",
+      "bytes": 1500000000,
+      "sha256": "8d676d536093e3b9affa8a4135096f9f41967771d0b4a2bd3aaebf7de739dbb5"
+    },
+    {
+      "name": "MemoryDoor_LargeSources.tar.gz.part0004",
+      "bytes": 1193527574,
+      "sha256": "a75babf7ab51e5bc304ba0d172a8a66ff7bda25db877872d3433ba47cff158d8"
+    }
+  ]
+}

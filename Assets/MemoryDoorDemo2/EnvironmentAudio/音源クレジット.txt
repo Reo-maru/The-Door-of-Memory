@@ -1,0 +1,26 @@
+「記憶の扉」展示用環境音
+
+以下のフィールド録音を、各地の風景を表現するための共通素材として使用しています。音源はすべて CC0 1.0 です。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Street　東京都・内堀通りの交通音
+RutgerMuller, Japan_Tokyo_Uchibori-Dori_Crossing_Traffic_Cars_Trucks.wav
+https://freesound.org/people/RutgerMuller/sounds/364831/
+
+Station　茨城県取手市の踏切と列車の通過音
+muse88, TRAIN CROSSING - JAPAN 1.aif
+https://freesound.org/people/muse88/sounds/490522/
+
+Birds　千葉県柏市の野鳥
+RutgerMuller, Japan_Kashiwa_Birds_24Bit_96KHz_MS-Stereo.wav
+https://freesound.org/people/RutgerMuller/sounds/361918/
+
+Waterfall　台湾・新北市の秀峰瀑布
+BayTsai, 260501_Waterfall - Xiufeng Waterfall, Taiwan - Ambient Field Recording-90-degree Panning Sample
+https://freesound.org/people/BayTsai/sounds/855648/
+
+Rain　長野県伊那市で収録された雨
+RutgerMuller, Japan_Ina_Alps_Heavy_Rain_Traditional_Farmhouse_3_24bit_96KHz.wav
+https://freesound.org/people/RutgerMuller/sounds/361860/
+
+編集内容は抜粋、低域と音量の調整、ループ継ぎ目のクロスフェード、32 kHz ステレオへの変換です。

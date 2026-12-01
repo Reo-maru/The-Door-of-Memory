@@ -1,0 +1,39 @@
+PASS
+Live round trip and additive scene restart completed.
+Searches: 1
+Demo2 remains the active scene
+map belongs to additive MemoryWorld
+headset and calibrated door stay in Demo2
+map references connected after load
+initial PC screen hides map
+PC waiting screen on startup
+no Quest / T265 required
+navigator portrait available
+early entry refused
+raycast Enter city
+raycast Return to waiting
+raycast Begin conversation
+raycast Reply input
+raycast Send reply
+place alone waits for scenery
+scenery starts the search once
+entry refused during loading
+ready does not auto-enter
+ready map remains hidden before entry
+PC input enters prepared city
+missing devices do not cancel PC entry
+city replaces navigator
+PC navigation moves diagonally in the camera's horizontal plane
+airborne PC return marker remains visible
+return sign follows the PC basket
+city and door coordinates remain synchronized after flight
+UI entry pauses navigation
+raycast Return to waiting
+raycast Toggle PC panel
+return button restores waiting conversation
+return hides city and restores model
+re-entry reuses prepared city
+new conversation blocks stale city entry
+restart returns to fresh waiting conversation
+restart loads exactly one map scene
+restart hides map and restores waiting presentation

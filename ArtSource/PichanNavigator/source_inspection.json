@@ -1,0 +1,982 @@
+{
+  "version": "5.0.1",
+  "file": "/Users/reo/Documents/Codex/2026-10-03/new-chat/outputs/pichan_meshy_vtuber/final/Pichan_Meshy_Blender_Working.blend",
+  "objects": [
+    {
+      "name": "Pichan_BodyRig",
+      "type": "ARMATURE",
+      "location": [
+        -0.000762747076805681,
+        0.17354516685009003,
+        -3.1336111305790837e-07
+      ],
+      "rotation": [
+        1.570796251296997,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        0.9999492764472961,
+        0.9999492764472961,
+        0.9999492764472961
+      ],
+      "dimensions": [
+        1.6255691051483154,
+        1.8336411714553833,
+        0.33483409881591797
+      ],
+      "hidden": false,
+      "bones": [
+        {
+          "name": "mixamorig:Hips",
+          "parent": null,
+          "head": [
+            -1.6032698724188776e-08,
+            0.7540322542190552,
+            -0.08372361958026886
+          ],
+          "tail": [
+            -0.0024704094976186752,
+            0.9304441213607788,
+            0.015666432678699493
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:Spine",
+          "parent": "mixamorig:Hips",
+          "head": [
+            -0.0018224428640678525,
+            0.8841719031333923,
+            -0.01040319912135601
+          ],
+          "tail": [
+            0.00312499376013875,
+            1.0143115520477295,
+            0.12536825239658356
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:Spine1",
+          "parent": "mixamorig:Spine",
+          "head": [
+            0.0031250084284693003,
+            1.0143115520477295,
+            0.12536822259426117
+          ],
+          "tail": [
+            0.019485825672745705,
+            1.144451379776001,
+            0.06624826788902283
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:Spine2",
+          "parent": "mixamorig:Spine1",
+          "head": [
+            0.019485821947455406,
+            1.144451379776001,
+            0.06624820083379745
+          ],
+          "tail": [
+            0.015436256304383278,
+            1.2409416437149048,
+            0.07266999036073685
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:Neck",
+          "parent": "mixamorig:Spine2",
+          "head": [
+            0.015274476259946823,
+            1.2447959184646606,
+            0.07292663305997849
+          ],
+          "tail": [
+            0.0031250352039933205,
+            1.3166545629501343,
+            0.09791914373636246
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:Head",
+          "parent": "mixamorig:Neck",
+          "head": [
+            0.0031250237952917814,
+            1.3166544437408447,
+            0.09791915863752365
+          ],
+          "tail": [
+            -0.0006983524654060602,
+            1.516235113143921,
+            0.09642527997493744
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:HeadTop_End",
+          "parent": "mixamorig:Head",
+          "head": [
+            -0.002122931182384491,
+            1.5905979871749878,
+            0.09586869925260544
+          ],
+          "tail": [
+            -0.005948897451162338,
+            1.790178656578064,
+            0.09437114000320435
+          ],
+          "deform": true
+        },
+        {
+          "name": "headfront",
+          "parent": "mixamorig:Head",
+          "head": [
+            0.0031250074971467257,
+            1.3166543245315552,
+            0.2231636792421341
+          ],
+          "tail": [
+            -0.0006984011270105839,
+            1.516235113143921,
+            0.22166980803012848
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftShoulder",
+          "parent": "mixamorig:Spine2",
+          "head": [
+            0.03437499701976776,
+            1.2218750715255737,
+            0.01562502421438694
+          ],
+          "tail": [
+            0.21562504768371582,
+            1.1968750953674316,
+            0.10937505960464478
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftArm",
+          "parent": "mixamorig:LeftShoulder",
+          "head": [
+            0.21562504768371582,
+            1.1968750953674316,
+            0.10937505960464478
+          ],
+          "tail": [
+            0.3348351716995239,
+            1.196874976158142,
+            0.10937497019767761
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftForeArm",
+          "parent": "mixamorig:LeftArm",
+          "head": [
+            0.3348351716995239,
+            1.196874976158142,
+            0.10937497019767761
+          ],
+          "tail": [
+            0.5384790301322937,
+            1.1968752145767212,
+            0.10937504470348358
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftHand",
+          "parent": "mixamorig:LeftForeArm",
+          "head": [
+            0.5384790897369385,
+            1.196874976158142,
+            0.10937485098838806
+          ],
+          "tail": [
+            0.6693499088287354,
+            1.196874976158142,
+            0.10937484353780746
+          ],
+          "deform": true
+        },
+        {
+          "name": "Bone_035",
+          "parent": "mixamorig:LeftHand",
+          "head": [
+            0.684374988079071,
+            1.1968750953674316,
+            0.12812502682209015
+          ],
+          "tail": [
+            0.8141782879829407,
+            1.1968750953674316,
+            0.1448068618774414
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftHandMiddle1",
+          "parent": "mixamorig:LeftHand",
+          "head": [
+            0.653124988079071,
+            1.1968752145767212,
+            0.109375
+          ],
+          "tail": [
+            0.6670312285423279,
+            1.1968752145767212,
+            0.109375
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftHandMiddle2",
+          "parent": "mixamorig:LeftHandMiddle1",
+          "head": [
+            0.6670312285423279,
+            1.1968752145767212,
+            0.109375
+          ],
+          "tail": [
+            0.6809375882148743,
+            1.1968750953674316,
+            0.1093749925494194
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftHandMiddle3",
+          "parent": "mixamorig:LeftHandMiddle2",
+          "head": [
+            0.6809375882148743,
+            1.1968750953674316,
+            0.1093749925494194
+          ],
+          "tail": [
+            0.6843750476837158,
+            1.1968752145767212,
+            0.11984360963106155
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftHandMiddle4",
+          "parent": "mixamorig:LeftHandMiddle3",
+          "head": [
+            0.6843750476837158,
+            1.1968752145767212,
+            0.11984360963106155
+          ],
+          "tail": [
+            0.6878144145011902,
+            1.1968752145767212,
+            0.13031163811683655
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightShoulder",
+          "parent": "mixamorig:Spine2",
+          "head": [
+            -0.025131527334451675,
+            1.229313611984253,
+            0.07141231000423431
+          ],
+          "tail": [
+            -0.2093750387430191,
+            1.1968753337860107,
+            0.1093749925494194
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightArm",
+          "parent": "mixamorig:RightShoulder",
+          "head": [
+            -0.20937497913837433,
+            1.1968750953674316,
+            0.10937513411045074
+          ],
+          "tail": [
+            -0.3348352909088135,
+            1.1968750953674316,
+            0.10937513411045074
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightForeArm",
+          "parent": "mixamorig:RightArm",
+          "head": [
+            -0.3348352909088135,
+            1.1968750953674316,
+            0.10937513411045074
+          ],
+          "tail": [
+            -0.5384776592254639,
+            1.1968750953674316,
+            0.10937504470348358
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightHand",
+          "parent": "mixamorig:RightForeArm",
+          "head": [
+            -0.5384776592254639,
+            1.1968750953674316,
+            0.10937504470348358
+          ],
+          "tail": [
+            -0.6656920909881592,
+            1.1968753337860107,
+            0.10937505215406418
+          ],
+          "deform": true
+        },
+        {
+          "name": "Bone_036",
+          "parent": "mixamorig:RightHand",
+          "head": [
+            -0.6843752861022949,
+            1.1968753337860107,
+            0.10312512516975403
+          ],
+          "tail": [
+            -0.8114731907844543,
+            1.1968753337860107,
+            0.0976804718375206
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightHandMiddle1",
+          "parent": "mixamorig:RightHand",
+          "head": [
+            -0.646875262260437,
+            1.1968752145767212,
+            0.10937510430812836
+          ],
+          "tail": [
+            -0.6575604677200317,
+            1.1968752145767212,
+            0.10937510430812836
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightHandMiddle2",
+          "parent": "mixamorig:RightHandMiddle1",
+          "head": [
+            -0.6575604677200317,
+            1.1968752145767212,
+            0.10937510430812836
+          ],
+          "tail": [
+            -0.6682454943656921,
+            1.1968752145767212,
+            0.10937502235174179
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightHandMiddle3",
+          "parent": "mixamorig:RightHandMiddle2",
+          "head": [
+            -0.6682454943656921,
+            1.1968752145767212,
+            0.10937502235174179
+          ],
+          "tail": [
+            -0.6786949038505554,
+            1.1968753337860107,
+            0.10880555212497711
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightHandMiddle4",
+          "parent": "mixamorig:RightHandMiddle3",
+          "head": [
+            -0.6786949038505554,
+            1.1968753337860107,
+            0.10880555212497711
+          ],
+          "tail": [
+            -0.6891442537307739,
+            1.1968750953674316,
+            0.10823582112789154
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftUpLeg",
+          "parent": "mixamorig:Hips",
+          "head": [
+            0.06484193354845047,
+            0.7024011015892029,
+            0.13085849583148956
+          ],
+          "tail": [
+            0.07159686088562012,
+            0.49299824237823486,
+            0.1342359185218811
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftLeg",
+          "parent": "mixamorig:LeftUpLeg",
+          "head": [
+            0.07159686088562012,
+            0.49299824237823486,
+            0.1342359185218811
+          ],
+          "tail": [
+            0.05937500670552254,
+            0.0718751847743988,
+            0.109375
+          ],
+          "deform": true
+        },
+        {
+          "name": "Bone_008",
+          "parent": "mixamorig:LeftLeg",
+          "head": [
+            0.05937500670552254,
+            0.0718751847743988,
+            0.109375
+          ],
+          "tail": [
+            0.02812500298023224,
+            0.003125131130218506,
+            0.23437491059303284
+          ],
+          "deform": true
+        },
+        {
+          "name": "Bone_007",
+          "parent": "Bone_008",
+          "head": [
+            0.028125029057264328,
+            0.0031251232139766216,
+            0.23437491059303284
+          ],
+          "tail": [
+            0.06592370569705963,
+            0.1162746474146843,
+            0.15081018209457397
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftFoot",
+          "parent": "Bone_007",
+          "head": [
+            0.06592370569705963,
+            0.1162746474146843,
+            0.15081018209457397
+          ],
+          "tail": [
+            0.06386329978704453,
+            0.018068596720695496,
+            0.19000697135925293
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftToeBase",
+          "parent": "mixamorig:LeftFoot",
+          "head": [
+            0.06386329978704453,
+            0.018068596720695496,
+            0.19000697135925293
+          ],
+          "tail": [
+            0.05783015489578247,
+            0.010099509730935097,
+            0.2511274516582489
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:LeftToe_End",
+          "parent": "mixamorig:LeftToeBase",
+          "head": [
+            0.05783015489578247,
+            0.010099509730935097,
+            0.2511274516582489
+          ],
+          "tail": [
+            0.03190135210752487,
+            -0.04355555772781372,
+            0.23426170647144318
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightUpLeg",
+          "parent": "mixamorig:Hips",
+          "head": [
+            -0.0585562027990818,
+            0.703508734703064,
+            0.13084061443805695
+          ],
+          "tail": [
+            -0.06513451784849167,
+            0.4995812177658081,
+            0.13412974774837494
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightLeg",
+          "parent": "mixamorig:RightUpLeg",
+          "head": [
+            -0.06513451784849167,
+            0.4995812177658081,
+            0.13412974774837494
+          ],
+          "tail": [
+            -0.0543784461915493,
+            0.11323806643486023,
+            0.11188184469938278
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightFoot",
+          "parent": "mixamorig:RightLeg",
+          "head": [
+            -0.0543784461915493,
+            0.11323806643486023,
+            0.11188184469938278
+          ],
+          "tail": [
+            -0.03435984253883362,
+            0.030591636896133423,
+            0.18068261444568634
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightToeBase",
+          "parent": "mixamorig:RightFoot",
+          "head": [
+            -0.03435984253883362,
+            0.030591636896133423,
+            0.18068261444568634
+          ],
+          "tail": [
+            -0.06528004258871078,
+            0.017884448170661926,
+            0.1718749701976776
+          ],
+          "deform": true
+        },
+        {
+          "name": "mixamorig:RightToe_End",
+          "parent": "mixamorig:RightToeBase",
+          "head": [
+            -0.06528006494045258,
+            0.01788449101150036,
+            0.171875
+          ],
+          "tail": [
+            -0.03150669112801552,
+            0.012086039409041405,
+            0.16730964183807373
+          ],
+          "deform": true
+        }
+      ],
+      "pose": []
+    },
+    {
+      "name": "Pichan_Body_Final",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        1.4030826091766357,
+        0.617348313331604,
+        1.600400686264038
+      ],
+      "hidden": false,
+      "vertices": 123209,
+      "faces": 250194,
+      "groups": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm",
+        "mixamorig:LeftHand",
+        "Bone_035",
+        "mixamorig:LeftHandMiddle1",
+        "mixamorig:LeftHandMiddle2",
+        "mixamorig:RightShoulder",
+        "mixamorig:RightArm",
+        "mixamorig:RightForeArm",
+        "mixamorig:RightHand",
+        "Bone_036",
+        "mixamorig:RightHandMiddle1",
+        "mixamorig:RightHandMiddle2",
+        "mixamorig:LeftUpLeg",
+        "mixamorig:LeftLeg",
+        "Bone_008",
+        "Bone_007",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToeBase",
+        "mixamorig:RightUpLeg",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToeBase"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Pichan_BodyRig"
+        }
+      ],
+      "weights": {
+        "unweighted": 0,
+        "over4": 0,
+        "sum_error": 4.842877388000488e-08,
+        "nonfinite": 0
+      },
+      "materials": [
+        {
+          "name": "Material_0.001",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "Image_0.001"
+            },
+            {
+              "name": "Separate Color",
+              "type": "SEPARATE_COLOR",
+              "image": null
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "Image_1.001"
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "Image_2.001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Key | large softbox",
+      "type": "LIGHT",
+      "location": [
+        -1.600000023841858,
+        -2.200000047683716,
+        2.799999952316284
+      ],
+      "rotation": [
+        0.9862449169158936,
+        4.589304936075678e-09,
+        -0.6287962198257446
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Fill | soft lavender",
+      "type": "LIGHT",
+      "location": [
+        2.0,
+        -1.600000023841858,
+        1.7999999523162842
+      ],
+      "rotation": [
+        1.2680504322052002,
+        5.2814680628898714e-08,
+        0.8960554599761963
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Rim | hair separation",
+      "type": "LIGHT",
+      "location": [
+        0.4000000059604645,
+        1.600000023841858,
+        2.799999952316284
+      ],
+      "rotation": [
+        0.7417184114456177,
+        -6.253133477684969e-08,
+        2.8966140747070312
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "STUDIO | Seamless floor",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        -9.999999747378752e-05
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        200.0,
+        200.0,
+        0.0
+      ],
+      "hidden": false,
+      "vertices": 4,
+      "faces": 1,
+      "groups": [],
+      "modifiers": [],
+      "weights": {
+        "unweighted": 4,
+        "over4": 0,
+        "sum_error": 1,
+        "nonfinite": 0
+      },
+      "materials": [
+        {
+          "name": "STUDIO | Matte lavender floor",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Front | full body",
+      "type": "CAMERA",
+      "location": [
+        0.0,
+        -5.0,
+        0.8199999928474426
+      ],
+      "rotation": [
+        1.5707964897155762,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Beauty | three quarter",
+      "type": "CAMERA",
+      "location": [
+        2.0,
+        -5.0,
+        1.7999999523162842
+      ],
+      "rotation": [
+        1.4033950567245483,
+        -3.735496179047004e-08,
+        0.38050639629364014
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Face | detail",
+      "type": "CAMERA",
+      "location": [
+        0.07999999821186066,
+        -3.0,
+        1.4600000381469727
+      ],
+      "rotation": [
+        1.5471606254577637,
+        -3.039190898945776e-09,
+        0.027020446956157684
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Back | full body",
+      "type": "CAMERA",
+      "location": [
+        0.0,
+        5.0,
+        0.8199999928474426
+      ],
+      "rotation": [
+        1.5707964897155762,
+        -1.5099578831723193e-07,
+        3.141592502593994
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden": false
+    }
+  ],
+  "images": [
+    {
+      "name": "Image_0.001",
+      "size": [
+        8192,
+        8192
+      ],
+      "path": "",
+      "packed": true
+    },
+    {
+      "name": "Image_1.001",
+      "size": [
+        4096,
+        4096
+      ],
+      "path": "",
+      "packed": true
+    },
+    {
+      "name": "Image_2.001",
+      "size": [
+        4096,
+        4096
+      ],
+      "path": "",
+      "packed": true
+    },
+    {
+      "name": "Render Result",
+      "size": [
+        0,
+        0
+      ],
+      "path": "",
+      "packed": false
+    }
+  ]
+}

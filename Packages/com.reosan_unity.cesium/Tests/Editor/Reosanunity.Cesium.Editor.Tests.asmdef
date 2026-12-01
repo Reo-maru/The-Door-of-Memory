@@ -1,0 +1,14 @@
+{
+    "name": "Reosanunity.Cesium.Editor.Tests",
+    "references": [
+        "Reosanunity.Cesium.Editor",
+        "Reosanunity.Cesium"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

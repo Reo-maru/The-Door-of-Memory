@@ -1,0 +1,272 @@
+using System;
+using System.Collections;
+using System.Text;
+using CesiumForUnity;
+using TMPro;
+using Unity.Mathematics;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public class PlaceSearchMover : MonoBehaviour
+{
+    [Header("Google Places API")]
+    [SerializeField]
+    private string apiKey;
+
+    [Header("UI")]
+    public TMP_InputField placeInput;
+    public TMP_Text statusText;
+
+    [Header("Cesium")]
+    public CesiumFlyToController flyToController;
+
+    // Google Photorealistic 3D Tiles のTileset
+    public Cesium3DTileset surfaceTileset;
+
+    [Header("移動設定")]
+
+    [Tooltip("取得した表面からの目線の高さ（メートル）")]
+    public double heightOffset = 1.65;
+
+    // 既存シーンとの互換性のため保持。高さ不明時は移動しないため使用しません。
+    [HideInInspector] public double fallbackHeight = 200.0;
+    public float yawAtDestination = 0.0f;
+    public float pitchAtDestination = 0.0f;
+
+    [Header("地上に近い着地点")]
+    [Tooltip("検索地点と周囲16点から低い表面を選び、屋上への着地を減らします。道路判定ではありません。")]
+    public bool preferNearbyGround = true;
+    [Range(10f, 80f)] public float groundSearchRadius = 40f;
+    [Min(5f)] public float heightQueryTimeout = 30f;
+
+    // 案内UIは通知を購読するだけで、既存SearchButtonの接続は維持します。
+    public event Action<string> OnSearchStarted;
+    public event Action<string> OnPlaceFound;
+    public event Action OnMoveStarted;
+    public event Action OnMoveCompleted;
+    public event Action<string> OnSearchFailed;
+    public bool IsSearching => searching;
+
+    private bool searching;
+    private System.Threading.Tasks.Task<CesiumSampleHeightResult> pendingHeight;
+
+    public void SearchAndMove()
+    {
+        if (searching || (pendingHeight != null && !pendingHeight.IsCompleted))
+        {
+            SetStatus("移動先を準備中です。少しお待ちください");
+            return;
+        }
+        if (placeInput == null || flyToController == null || surfaceTileset == null ||
+            !surfaceTileset.isActiveAndEnabled || !flyToController.isActiveAndEnabled)
+        {
+            SetStatus("場所入力・移動カメラ・街のTilesetの設定を確認してください");
+            return;
+        }
+        string query = placeInput.text.Trim();
+        if (string.IsNullOrEmpty(query))
+        {
+            SetStatus("場所を入力してください");
+            return;
+        }
+        StartCoroutine(SearchPlace(query));
+    }
+
+    private IEnumerator SearchPlace(string query)
+    {
+        searching = true;
+        Notify(OnSearchStarted, query);
+        try
+        {
+            SetStatus("場所を検索中...");
+            var requestData = new TextSearchRequest { textQuery = query, pageSize = 1, languageCode = "ja" };
+            using (var request = new UnityWebRequest("https://places.googleapis.com/v1/places:searchText", "POST"))
+            {
+                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JsonUtility.ToJson(requestData)));
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.timeout = 20;
+                request.SetRequestHeader("Content-Type", "application/json");
+                request.SetRequestHeader("X-Goog-Api-Key", apiKey);
+                request.SetRequestHeader("X-Goog-FieldMask", "places.displayName,places.formattedAddress,places.location");
+                yield return request.SendWebRequest();
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Fail("場所検索に失敗しました。通信とAPI設定を確認してください");
+                    yield break;
+                }
+                PlaceSearchResponse response = JsonUtility.FromJson<PlaceSearchResponse>(request.downloadHandler.text);
+                if (response == null || response.places == null || response.places.Length == 0 || response.places[0].location == null)
+                {
+                    Fail("場所が見つかりませんでした");
+                    yield break;
+                }
+                PlaceResult place = response.places[0];
+                string placeName = place.displayName != null ? place.displayName.text : query;
+                Notify(OnPlaceFound, placeName);
+                SetStatus(placeName + "\n地面に近い場所を確認中...");
+                double3[] candidates = BuildGroundCandidates(place.location.longitude, place.location.latitude);
+                pendingHeight = surfaceTileset.SampleHeightMostDetailed(candidates);
+                float deadline = Time.realtimeSinceStartup + heightQueryTimeout;
+                while (!pendingHeight.IsCompleted && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                if (!pendingHeight.IsCompleted)
+                {
+                    // 照会自体はキャンセルできませんが、案内や検索コルーチンは無期限に待ちません。
+                    Fail("地面の読み込みがタイムアウトしました。現在位置を維持します。再試行できない場合はリスタートしてください");
+                    yield break;
+                }
+                if (pendingHeight.IsFaulted || pendingHeight.IsCanceled)
+                {
+                    Fail("地面の高さを確認できませんでした。現在位置を維持します");
+                    yield break;
+                }
+                var heights = pendingHeight.Result;
+                int selected = SelectGroundCandidate(heights);
+                if (selected < 0)
+                {
+                    Fail("この場所の地面データがありません。近くの道路名などでお試しください");
+                    yield break;
+                }
+                double3 destination = heights.longitudeLatitudeHeightPositions[selected];
+                double surfaceHeight = destination.z;
+                destination.z += Math.Max(0.5, heightOffset);
+                bool flightFinished = false;
+                bool interrupted = false;
+                CesiumFlyToController.CompletedFlightDelegate complete = () => flightFinished = true;
+                CesiumFlyToController.InterruptedFlightDelegate interrupt = () => { interrupted = true; flightFinished = true; };
+                flyToController.OnFlightComplete += complete;
+                flyToController.OnFlightInterrupted += interrupt;
+                try
+                {
+                    Notify(OnMoveStarted);
+                    SetStatus(placeName + "\n目線の高さへ移動中...");
+                    flyToController.FlyToLocationLongitudeLatitudeHeight(destination,
+                        yawAtDestination, pitchAtDestination, false);
+                    float flightDeadline = Time.realtimeSinceStartup + (float)flyToController.flyToDuration + 10f;
+                    while (!flightFinished && Time.realtimeSinceStartup < flightDeadline) yield return null;
+                    if (!flightFinished || interrupted)
+                        Fail("移動が完了しませんでした。もう一度検索してください");
+                    else
+                    {
+                        SetStatus(placeName + "\n" + place.formattedAddress +
+                            (selected > 0 ? "\n近くの低い表面へ移動しました" : ""));
+                        Notify(OnMoveCompleted);
+                        var anchor = flyToController.GetComponentInParent<CesiumGlobeAnchor>();
+                        if (anchor != null)
+                            Debug.Log($"[MemoryDemo] 到着時の表面からの目線高さ: {anchor.longitudeLatitudeHeight.z - surfaceHeight:F2}m / 候補: {selected}", this);
+                    }
+                }
+                finally
+                {
+                    if (flyToController != null)
+                    {
+                        flyToController.OnFlightComplete -= complete;
+                        flyToController.OnFlightInterrupted -= interrupt;
+                    }
+                }
+            }
+        }
+        finally { searching = false; }
+    }
+
+    private double3[] BuildGroundCandidates(double longitude, double latitude)
+    {
+        var points = new double3[preferNearbyGround ? 17 : 1];
+        points[0] = new double3(longitude, latitude, 0);
+        // 半径20m/40m（初期値）の2リング。1回の照会にまとめて近隣タイルを共有します。
+        double longitudeScale = 111320.0 * Math.Max(0.01, Math.Cos(latitude * Math.PI / 180.0));
+        for (int i = 1; i < points.Length; i++)
+        {
+            double angle = ((i - 1) % 8) * Math.PI / 4.0;
+            double radius = groundSearchRadius * (i <= 8 ? 0.5 : 1.0);
+            double lon = longitude + Math.Sin(angle) * radius / longitudeScale;
+            lon = (lon + 540.0) % 360.0 - 180.0;
+            points[i] = new double3(lon, Math.Max(-89.999, Math.Min(89.999,
+                latitude + Math.Cos(angle) * radius / 111320.0)), 0);
+        }
+        return points;
+    }
+
+    // 最低面から1m以内の候補のうち、検索地点に近いものを優先します。
+    // 高さだけでは道路・屋根・水面を区別できないため、地上を保証する判定ではありません。
+    public static int SelectGroundCandidate(CesiumSampleHeightResult heights)
+    {
+        if (heights == null || heights.sampleSuccess == null || heights.longitudeLatitudeHeightPositions == null) return -1;
+        int count = Math.Min(heights.sampleSuccess.Length, heights.longitudeLatitudeHeightPositions.Length);
+        double lowest = double.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            double h = heights.longitudeLatitudeHeightPositions[i].z;
+            if (heights.sampleSuccess[i] && !double.IsNaN(h) && !double.IsInfinity(h)) lowest = Math.Min(lowest, h);
+        }
+        if (double.IsPositiveInfinity(lowest)) return -1;
+        for (int i = 0; i < count; i++)
+        {
+            double h = heights.longitudeLatitudeHeightPositions[i].z;
+            if (heights.sampleSuccess[i] && !double.IsNaN(h) && !double.IsInfinity(h) && h <= lowest + 1.0) return i;
+        }
+        return -1;
+    }
+
+    private void Fail(string message)
+    {
+        SetStatus(message);
+        Notify(OnSearchFailed, message);
+    }
+
+    // 案内側の不具合が場所検索・移動を止めないよう、通知先を分離します。
+    private void Notify(Action callback)
+    {
+        if (callback == null) return;
+        foreach (Action listener in callback.GetInvocationList())
+            try { listener(); } catch (Exception exception) { Debug.LogException(exception, this); }
+    }
+
+    private void Notify(Action<string> callback, string message)
+    {
+        if (callback == null) return;
+        foreach (Action<string> listener in callback.GetInvocationList())
+            try { listener(message); } catch (Exception exception) { Debug.LogException(exception, this); }
+    }
+
+    private void SetStatus(string message)
+    {
+        if (statusText != null) statusText.text = message;
+    }
+
+    [Serializable]
+    private class TextSearchRequest
+    {
+        public string textQuery;
+        public int pageSize;
+        public string languageCode;
+    }
+
+    [Serializable]
+    private class PlaceSearchResponse
+    {
+        public PlaceResult[] places;
+    }
+
+    [Serializable]
+    private class PlaceResult
+    {
+        public DisplayName displayName;
+        public string formattedAddress;
+        public Location location;
+    }
+
+    [Serializable]
+    private class DisplayName
+    {
+        public string text;
+        public string languageCode;
+    }
+
+    [Serializable]
+    private class Location
+    {
+        public double latitude;
+        public double longitude;
+    }
+}

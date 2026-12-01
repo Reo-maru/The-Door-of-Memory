@@ -1,0 +1,156 @@
+記憶の扉：展示用Windows PCへの移行手順
+更新：2026-11-19
+
+最新の展示設定：初期UIを隠し、ぴーちゃんと音声で会話する実物ドアモードへ変更しました。
+今回の累積更新ZIPを適用した場合は、PICHAN_DOOR_EXHIBITION_JA.txtを先に確認してください。
+PCだけの検証はメニューからPCモードへ切り替え、F2で操作画面を開けます。
+
+同日追記：ぴーちゃんの録音音声23本を追加しました。
+前回の移行ZIPに追加する音声更新ZIPの適用方法は、PICHAN_RECORDED_VOICE_JA.txtを参照してください。
+
+移すもの
+今回変更したUnityプロジェクト一式を、展示PCへコピーします。
+実行にはUnityを使います。CodexのチャットやMacのLibraryキャッシュを移す必要はありません。
+現在のプロジェクトはUnity 6000.4.3f1です。
+
+1. 移行用ZIPを展示PCへコピーする
+Mac側のOutputs/Exhibitionに作成したZIPと、隣の.sha256.txtをコピーします。
+USBメモリーや外付けSSDを使う場合は、大きなファイルを保存できるものを使います。
+4GBを超えるZIPはFAT32のUSBには入りません。exFATのメディアなどを利用できます。
+既存の展示PCプロジェクトへ上書きせず、別フォルダに展開してください。
+
+例：C:\UnityProjects\Graduationwork
+展開後、このフォルダの直下に以下が並んでいれば正しい状態です。
+  Assets
+  Packages
+  ProjectSettings
+  Tools
+  Docs
+  ArtSource
+  TRANSFER_MANIFEST.txt
+
+ZIPの中を直接Unityで開かず、「すべて展開」してから使用します。
+配布した.metaファイルは削除しません。参照やモデル・フォントの接続に必要です。
+ZIPはプロジェクトの既存API設定も含むため、展示用PCへの移行用として保管してください。
+Codexのログイン情報・チャット履歴・Library・Tempは移行ZIPに含みません。
+
+任意のコピー確認：Windows PowerShellで
+  Get-FileHash "ZIPのフルパス" -Algorithm SHA256
+と実行し、.sha256.txtと同じ値であることを確認できます。
+
+2. 同じUnityを用意する
+WindowsにUnity Hubを用意し、Unity 6000.4.3f1をインストールします。
+Hubに見つからない場合はUnity公式Download Archiveから該当バージョンを探します。
+https://unity.com/releases/editor/archive
+
+WindowsでEditor体験を行う構成です。Quest単体へAPKを入れる構成ではありません。
+後でWindows実行ファイルをIL2CPPで作る場合は、対応するWindows Build Supportも必要です。
+展示直前に別バージョンへアップグレードせず、このバージョンで動作確認してください。
+
+3. プロジェクトを開く
+Unity HubのProjectsから、展開済みGraduationworkフォルダを追加して開きます。
+Assetsフォルダではなく、Assets・Packages・ProjectSettingsを含む親フォルダを選択します。
+初回はWindows用に再インポートするため時間がかかります。インターネットも必要です。
+Libraryが自動で生成されるのは正常です。MacのLibraryをコピーし直す必要はありません。
+このプロジェクトは素材を含むため、展開分と再インポート分を合わせて50GB以上の空きを推奨します。
+
+File > Build ProfilesでWindowsを選び、必要ならSwitch Platformを実行します。
+Scene Listに以下が有効で入っていることを確認してください。
+  先頭：Assets/Scenes/demo2.unity
+  追加：Assets/Scenes/MemoryWorld.unity
+独自Build ProfileでScene Listを上書きしている場合も、この2つを入れます。
+
+4. 最初はPCモードで確認する
+ProjectウィンドウでAssets/Scenes/demo2.unityをダブルクリックして開きます。
+MemoryWorldを単独で再生する必要はありません。Demo2から自動で追加ロードします。
+最初のZIPの保存モードはPCです。最新の累積更新を適用すると実物ドアモードになります。
+PCで確認する場合は、Tools > Memory Demo > PC Experience > Setup PC Experience Modeを実行します。
+Play後、F2でスタッフ用の入力画面を開きます。
+
+  会話をはじめる
+  → 場所：「渋谷スクランブル交差点」
+  → 思い出：「友達と晴れた昼の街を歩いた、楽しい思い出」
+  → 確認：「はい」
+  → 準備完了後「街へ入る」
+  → WASD / 矢印キー、右ドラッグで見回す
+  → 「待機画面へ戻る」またはEsc
+
+待機中・生成中・準備完了後の入場前は、PC画面にも街を表示しません。
+Play中のHierarchyにMemoryWorldが追加されるのは正常です。
+UnityのSceneビューは編集用なので街を見られます。展示にはGameビューを使ってください。
+リスタートではDemo2を読み直し、街シーンも重複せず再ロードします。
+
+5. ネットワークと音声
+PLATEAUの街・地形と場所検索を配信から取得するため、会場のネット接続が必要です。
+現在のPLATEAUデモは渋谷スクランブル交差点周辺に対応しています。
+任意の全国の場所を検索して表示する設定ではありません。
+場所検索が失敗したら、ネット接続、Google Places APIの設定・利用制限を確認します。
+大きなモデルの同梱と、オンラインの街データを読み込めることは別です。
+
+Windowsの既定入力デバイスをドア付近のマイクにし、日本語の音声入力・マイク許可を確認します。
+Windowsの案内会話は「場所→思い出→確認」の形式です。
+音声が使えない場合も文字入力で最後まで進められます。
+
+6. Quest 3 + T265へ切り替える
+PCモードの往復ができたら、Playを停止します。
+Quest 3をMeta Quest Linkで同じWindows PCへ接続します。
+MetaをOpenXRランタイムにし、Linkの開発者向けパススルー設定を確認します。
+UnityのStandalone用OpenXR設定も必要です。
+  Tools > Memory Demo > Door > Enable Windows OpenXR Door Features
+はSession / Passthrough / Touchの機能を有効にします。
+
+T265用のPython環境はWindowsで作り直します。Macの仮想環境はコピーしません。
+Python 3.9 x64を用意し、プロジェクトのフォルダでPowerShellを開いて：
+  py -3.9 -m venv .venv-t265
+  .\.venv-t265\Scripts\python.exe -m pip install pyrealsense2==2.50.0.3812
+
+T265を実物の可動扉へ固定してUSB接続し、以下をダブルクリックします。
+  Tools\T265Door\Start_T265_Windows.cmd
+127.0.0.1:9010へ送信します。RealSense Viewerのストリーミングは先に停止します。
+
+Unityで：
+  Tools > Memory Demo > Door > Open T265 Calibration Console
+  → 実物ドアモードに切り替えて保存
+  → Play
+  → 閉じた角度、開いたヒンジ軸、ドア枠の2点、高さ、開く向きを校正
+
+詳細：Tools/T265Door/OPENING_PORTAL_JA.txt
+初期状態は現実のパススルー。準備後、開口から街が見え、通過すると街へ入ります。
+同じドアを戻るとパススルーに戻ります。F8でも現実側へ戻せます。
+T265は扉の角度、Questは人の通過位置を担当します。
+
+PCだけの体験へ戻す場合は、Play停止後に校正画面でPCモードへ切り替えて保存します。
+
+7. TouchDesignerを使う場合
+Unity側の風連動は維持しています。PC体験モードでは風送信を使用しません。
+DMXサーキュレーターの運用には、展示PC側のTouchDesignerプロジェクトとDMX機器の設定も必要です。
+以前指定されたDesktop/student.toeはUnityプロジェクト外のファイルなので、このZIPには含みません。
+使用する.toeは別途展示PCへコピーし、ANTARI AF-3のDMX接続を確認してください。
+
+検証・引き継ぎ
+
+  
+  
+  
+  
+  
+結果：ArtSource/PCExperience/LiveVerification.txt
+
+編集を続ける場合も、この展開済みプロジェクトフォルダを作業対象にします。
+構成と確認状況はDocs/SCENE_SPLIT_HANDOFF_JA.txtにまとめています。
+Mac側でさらに修正したら、新しいZIPを作って別フォルダに展開し直してください。
+Macのプロジェクトフォルダで再作成する場合：
+  python3 Tools/ExhibitionTransfer/export_project.py --output Outputs/Exhibition/Graduationwork_Exhibition_新しい日付.zip
+同名ファイルは上書きしません。Unityで保存し、Playを停止してから実行します。
+
+確認の範囲
+Mac上のUnityでシーン分割、参照、PCでの街への往復、リスタートを確認しています。
+2026-11-19：PC往復・再入場・リスタート35項目、座標同期6項目、ドア表示・通信36項目に合格。
+展示Windows PCでのインポート、実際のQuest/T265、マイク、DMXの動作確認は別途必要です。
+手順書は実機検証済みという意味ではありません。
+
+一次資料
+Unityプロジェクトに必要なフォルダと.meta：
+https://docs.unity3d.com/cn/2018.3/Manual/ExternalVersionControlSystemSupport.html
+Unityの追加シーン読み込み：
+https://docs.unity3d.com/ja/current/ScriptReference/SceneManagement.LoadSceneMode.Additive.html

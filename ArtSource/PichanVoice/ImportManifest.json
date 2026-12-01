@@ -1,0 +1,232 @@
+[
+  {
+    "number": 1,
+    "original": "記憶の扉 オーディオ 抽出_1.wav",
+    "original_sha256": "8675145279f5de7560c8ea27fc14d8c116131b9a8a0e61596fbf98fa93b12ed0",
+    "asset": "Assets/Audio/PichanVoice/Pichan_01.wav",
+    "seconds": 4.037375,
+    "gain_db": 10.0,
+    "original_peak_db": -14.989071198867883,
+    "asset_sha256": "359ebbe1216937d78f4bfb76d3e1ebd3d96af61f90748643dcc11b5b166e7cef"
+  },
+  {
+    "number": 2,
+    "original": "記憶の扉 オーディオ 抽出_2.wav",
+    "original_sha256": "d298c124310f25c1850cbcef18cabc286572e2f3ee6d2ffbf1656b7cc1f27aec",
+    "asset": "Assets/Audio/PichanVoice/Pichan_02.wav",
+    "seconds": 2.8028125,
+    "gain_db": 10.0,
+    "original_peak_db": -17.257116899822357,
+    "asset_sha256": "f718cc56b112b4cf02efa314358743acb0978d6e9082f0097c5aae709a597a5c"
+  },
+  {
+    "number": 3,
+    "original": "記憶の扉 オーディオ 抽出_3.wav",
+    "original_sha256": "9d827e948862883e09b31700fe7452836fbccd850a4faa8c597da4b0fee35e6d",
+    "asset": "Assets/Audio/PichanVoice/Pichan_03.wav",
+    "seconds": 1.9686458333333334,
+    "gain_db": 10.0,
+    "original_peak_db": -17.349291880231586,
+    "asset_sha256": "c9691244feb70c7184dceab6217cd88d41f8aa8593affb3485134e9c5d3e3d11"
+  },
+  {
+    "number": 4,
+    "original": "記憶の扉 オーディオ 抽出_4.wav",
+    "original_sha256": "f8240c764996da6996d1a6d4c333bd4a2f3df920aa930869ae36e6a6b194d717",
+    "asset": "Assets/Audio/PichanVoice/Pichan_04.wav",
+    "seconds": 2.6693333333333333,
+    "gain_db": 10.0,
+    "original_peak_db": -13.253578716565022,
+    "asset_sha256": "7e0614abaaf9b825731c6b52c331cdf52f61e5f98a38e929121af80e069c4cda"
+  },
+  {
+    "number": 5,
+    "original": "記憶の扉 オーディオ 抽出_5.wav",
+    "original_sha256": "86ea9a8084d64a397c5511de14fe904ed117483fff42ed6b5e53e02cc35c4ea6",
+    "asset": "Assets/Audio/PichanVoice/Pichan_05.wav",
+    "seconds": 1.8351666666666666,
+    "gain_db": 10.0,
+    "original_peak_db": -15.790420071056436,
+    "asset_sha256": "008afd7953c1633a8d441eef438c9a5da03ab3aadc20ff693f68a0c921a5cf22"
+  },
+  {
+    "number": 6,
+    "original": "記憶の扉 オーディオ 抽出_6.wav",
+    "original_sha256": "d8525696ae5ab42f77f336180836411062ba69cafa281328b6eed3c5c95a2749",
+    "asset": "Assets/Audio/PichanVoice/Pichan_06.wav",
+    "seconds": 3.1031041666666668,
+    "gain_db": 10.0,
+    "original_peak_db": -14.189081191588409,
+    "asset_sha256": "21f07bab9d217fe5588ae57a17e3c1f92715e53e2ae9b8f141dd6f6e2f52818b"
+  },
+  {
+    "number": 7,
+    "original": "記憶の扉 オーディオ 抽出_7.wav",
+    "original_sha256": "42ac74dc4d7f94843623d491b959d714414f9081f03dcb1eeee124082042c512",
+    "asset": "Assets/Audio/PichanVoice/Pichan_07.wav",
+    "seconds": 3.1364791666666667,
+    "gain_db": 10.0,
+    "original_peak_db": -16.04929538095094,
+    "asset_sha256": "b3c45eb609ecab4f1bfa394641ec9bbbc5f6cbf9250058b371b4f7fa3fe46de9"
+  },
+  {
+    "number": 8,
+    "original": "記憶の扉 オーディオ 抽出_8.wav",
+    "original_sha256": "a9b6fa7874388dc701db53ef110720a5689b8f3ed04ff58647a1cf9aee7081da",
+    "asset": "Assets/Audio/PichanVoice/Pichan_08.wav",
+    "seconds": 4.637979166666667,
+    "gain_db": 10.0,
+    "original_peak_db": -14.406456987728824,
+    "asset_sha256": "09fc24d785da3721f93bb4bb4266fec5c78ed8826c16eb501a121c5fb4b1e6bf"
+  },
+  {
+    "number": 9,
+    "original": "記憶の扉 オーディオ 抽出_9.wav",
+    "original_sha256": "b7a82d694d9fd44df5d84b05c41c3811fbf227ecdbcc18e2e3cef86f9ed410cf",
+    "asset": "Assets/Audio/PichanVoice/Pichan_09.wav",
+    "seconds": 4.137479166666667,
+    "gain_db": 10.0,
+    "original_peak_db": -16.798762685065924,
+    "asset_sha256": "469bd1096c5dd6600ebeba07c133a9622993beb94c35283b586d5df2ce595761"
+  },
+  {
+    "number": 10,
+    "original": "記憶の扉 オーディオ 抽出_10.wav",
+    "original_sha256": "d2b39cd487e4a83ec2f083bfad3c797b1428698eeb3f7540e91d70aa5cbd24d1",
+    "asset": "Assets/Audio/PichanVoice/Pichan_10.wav",
+    "seconds": 1.7350833333333333,
+    "gain_db": 10.0,
+    "original_peak_db": -17.689464831498892,
+    "asset_sha256": "1fe3baa00f8c5d2c246826005bd661b9e0097c8212783a7e889f90a3b5224dab"
+  },
+  {
+    "number": 11,
+    "original": "記憶の扉 オーディオ 抽出_11.wav",
+    "original_sha256": "a56816ddeea52bbd13fae460703bd2ab96760f3647111deec174cf05ed18cc18",
+    "asset": "Assets/Audio/PichanVoice/Pichan_11.wav",
+    "seconds": 2.469145833333333,
+    "gain_db": 10.0,
+    "original_peak_db": -15.975126418817231,
+    "asset_sha256": "14f943a9343f694aadb6ab725b18499ec872457a5238a752a6274dcd3147f171"
+  },
+  {
+    "number": 12,
+    "original": "記憶の扉 オーディオ 抽出_12.wav",
+    "original_sha256": "fa94d2d0d68052be2eb32371c8afb00f9f80264ee05f5f33a6d17c3f4a14e3a4",
+    "asset": "Assets/Audio/PichanVoice/Pichan_12.wav",
+    "seconds": 2.469145833333333,
+    "gain_db": 10.0,
+    "original_peak_db": -15.03627691018939,
+    "asset_sha256": "e06c56ca26cd792f56bf3220673e018690763a98a4b946fd78e154bb16fb76fe"
+  },
+  {
+    "number": 13,
+    "original": "記憶の扉 オーディオ 抽出_13.wav",
+    "original_sha256": "7527776541f36967c4f5a6a1507a8c7ddd09b09c94d9b032028f6af8fabe22b8",
+    "asset": "Assets/Audio/PichanVoice/Pichan_13.wav",
+    "seconds": 3.1698333333333335,
+    "gain_db": 10.0,
+    "original_peak_db": -17.423718632007386,
+    "asset_sha256": "4c6cd416e41b6be791a0187d2eff4133ec2f4e34b0d944698cc0aeba29db605d"
+  },
+  {
+    "number": 14,
+    "original": "記憶の扉 オーディオ 抽出_14.wav",
+    "original_sha256": "ee45f7057af9ceac2836fda9955dbbc815390391dc11e211c65e20f0c9285c85",
+    "asset": "Assets/Audio/PichanVoice/Pichan_14.wav",
+    "seconds": 2.736083333333333,
+    "gain_db": 10.0,
+    "original_peak_db": -15.859872140430591,
+    "asset_sha256": "70f470bdc2a06af9c6e7995c16a626a245214b280c365f344445dd0988ffcc8c"
+  },
+  {
+    "number": 15,
+    "original": "記憶の扉 オーディオ 抽出_15.wav",
+    "original_sha256": "9c4f789896b4ee0c89a78ea0002f997bc8d68b700d2dd5bb4b70a5c885daa9f9",
+    "asset": "Assets/Audio/PichanVoice/Pichan_15.wav",
+    "seconds": 2.7027083333333333,
+    "gain_db": 10.0,
+    "original_peak_db": -14.380082854672105,
+    "asset_sha256": "1e3c85047ae93231d5642284f7a2944f8cdf0daf3e9521ecfd1c726f5825caf7"
+  },
+  {
+    "number": 16,
+    "original": "記憶の扉 オーディオ 抽出_16.wav",
+    "original_sha256": "135e7a6e2fb97950a8d359bfc4ce1e5e58028941344e99c05f18f34b0e6f00c6",
+    "asset": "Assets/Audio/PichanVoice/Pichan_16.wav",
+    "seconds": 3.036375,
+    "gain_db": 10.0,
+    "original_peak_db": -17.40507007125035,
+    "asset_sha256": "ced503392ca2c7b4648d1e14e52176e03dca5a17d9980bbb64782bbed23d705c"
+  },
+  {
+    "number": 17,
+    "original": "記憶の扉 オーディオ 抽出_17.wav",
+    "original_sha256": "a425d886c02637349de08df0a1920238b7688cc5a4313ea913a4ab03e65bcdbf",
+    "asset": "Assets/Audio/PichanVoice/Pichan_17.wav",
+    "seconds": 3.536875,
+    "gain_db": 10.0,
+    "original_peak_db": -16.35785245088263,
+    "asset_sha256": "e5cbce9bcf8c8dfe7a9054a6d9a9e0b753a1f9fe3b5bb3804ac3210f6ba89086"
+  },
+  {
+    "number": 18,
+    "original": "記憶の扉 オーディオ 抽出_18.wav",
+    "original_sha256": "06b9f8cc15d54ff5356534da762d95f84389ee93401164aa830d539f34a3f5c3",
+    "asset": "Assets/Audio/PichanVoice/Pichan_18.wav",
+    "seconds": 3.9039166666666665,
+    "gain_db": 10.0,
+    "original_peak_db": -18.178381580953964,
+    "asset_sha256": "f913d2bd5509a63155f19f23f5fe8671d172300c921df9382406eb125a4ee286"
+  },
+  {
+    "number": 19,
+    "original": "記憶の扉 オーディオ 抽出_19.wav",
+    "original_sha256": "a024abb3298cfd46ae3290c0df158cce050ad52df402ccdc27d16baf20bde111",
+    "asset": "Assets/Audio/PichanVoice/Pichan_19.wav",
+    "seconds": 4.437770833333333,
+    "gain_db": 10.0,
+    "original_peak_db": -18.503837380960984,
+    "asset_sha256": "68e520fcfa79625187cfa5ade16611de05457e05ca9b1f865b7ab3e525bb7788"
+  },
+  {
+    "number": 20,
+    "original": "記憶の扉 オーディオ 抽出_20.wav",
+    "original_sha256": "4b4813142f5b41dd9f6ae86b13d20a4fe385a4c757a0ac9b6f5b13b1d140bdcd",
+    "asset": "Assets/Audio/PichanVoice/Pichan_20.wav",
+    "seconds": 3.06975,
+    "gain_db": 10.0,
+    "original_peak_db": -15.975126418817231,
+    "asset_sha256": "5289ba6da53970f6854744afdb9a05fe4c370e9b43c03074f84f07fb7e142b64"
+  },
+  {
+    "number": 21,
+    "original": "記憶の扉 オーディオ 抽出_21.wav",
+    "original_sha256": "4a65df7e011ab70e329d9d1f835e911640a8f97b000f0bb4978e71b42d21c58b",
+    "asset": "Assets/Audio/PichanVoice/Pichan_21.wav",
+    "seconds": 3.1364791666666667,
+    "gain_db": 10.0,
+    "original_peak_db": -14.81153573717429,
+    "asset_sha256": "498eaf2113496a0cae4e01e8c9122ecdb0442c8dd748af95c06d8b205f9df3d0"
+  },
+  {
+    "number": 22,
+    "original": "記憶の扉 オーディオ 抽出_22.wav",
+    "original_sha256": "83e053f4ebf222c6a6803d6bda0eca99ba20aa55e7142e1111ef992840869a3b",
+    "asset": "Assets/Audio/PichanVoice/Pichan_22.wav",
+    "seconds": 3.1364791666666667,
+    "gain_db": 10.0,
+    "original_peak_db": -18.04350521478895,
+    "asset_sha256": "a92fdf74f7c8d590a985d2fb7777c0e3b715f289ca42d88441a1d08642cfe630"
+  },
+  {
+    "number": 23,
+    "original": "記憶の扉 オーディオ 抽出_23.wav",
+    "original_sha256": "7d38c5338d143094e9bc283d1e2219c195836edee16fbb1452d1387d6f217cb9",
+    "asset": "Assets/Audio/PichanVoice/Pichan_23.wav",
+    "seconds": 3.7704375,
+    "gain_db": 10.0,
+    "original_peak_db": -17.674001563039653,
+    "asset_sha256": "c04286f246c87ed0d1f8379760f5344576dc95a9856932251ca7bab4f88e0c81"
+  }
+]

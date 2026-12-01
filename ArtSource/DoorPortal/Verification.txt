@@ -1,0 +1,61 @@
+PASS
+2026-12-01T16:21:24
+turning and moving the head in a room preserves precision
+large world coordinates are detected even perpendicular to the eyes
+Tokyo to Naha preserves room-scale precision
+Tokyo to Naha keeps the precision warning off
+Tokyo to Naha preserves calibrated door and head
+Tokyo to Naha preserves the door's position relative to the visitor
+after failed search preserves room-scale precision
+after failed search keeps the precision warning off
+after failed search preserves calibrated door and head
+after failed search preserves the door's position relative to the visitor
+Naha to Sapporo preserves room-scale precision
+Naha to Sapporo keeps the precision warning off
+Naha to Sapporo preserves calibrated door and head
+Naha to Sapporo preserves the door's position relative to the visitor
+completed destination restores anchored portal at the correct position and yaw
+aligned portal stays at its geographic location
+return and repeat search preserves room-scale precision
+return and repeat search keeps the precision warning off
+return and repeat search preserves calibrated door and head
+return and repeat search preserves the door's position relative to the visitor
+disabling portal restores the original geographic anchor
+closed leaf hides city
+open leaf reveals city through doorway
+real wall stays passthrough
+inside sees real return doorway
+inside sees city ahead
+right hinge opens correctly
+inward swing opens correctly
+Unity receives real loopback UDP packet
+UDP pose drives calibrated 70 degree rotation: T265追跡中：70.0°
+UDP low-confidence packet disables door
+artificial UDP input rejected by default
+calibrated ready physical portal available
+loading hides all portal imagery
+uncalibrated frame hides portal
+desktop path does not apply aperture
+Closed GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+Closed reveals no city
+Opening45 GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+Opening45 preserves both city and passthrough pixels
+OpenLeftEye GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+OpenLeftEye preserves both city and passthrough pixels
+OpenRightEye GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+OpenRightEye preserves both city and passthrough pixels
+OpenRightHinge GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+OpenRightHinge preserves both city and passthrough pixels
+OpenInward GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+OpenInward preserves both city and passthrough pixels
+ReturnDoorway GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+NotReady GPU alpha agrees with geometric ray mask outside one-pixel boundaries
+NotReady reveals no city
+guide overlay remains visible outside portal during loading
+destination floor aligns with fixed doorway
+alignment preserves tracked head pose
+crossing enters without moving the previously previewed city
+loss of T265 calibration keeps the visitor in the aligned city with the fixed return doorway
+forced return clears city and disarms immediate reentry
+Plus PC admission, navigator and door regression tests.
+Synthetic camera rendering only. Quest stereo / passthrough and physical T265 not tested.

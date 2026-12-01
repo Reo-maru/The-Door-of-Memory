@@ -1,0 +1,10 @@
+2026-11-10 / Unity 6000.4.3f1
+[PassthroughUI] PASS: operator toggle / four stages / existing 44 assertions / preview render. Real passthrough needs Quest.
+[PassthroughUI] PASS: no overlays / world-space card / PC-only camera / nonblocking graphics / preserved flow and model.
+[PassthroughUI] PASS: no overlays / world-space card / PC-only camera / nonblocking graphics / preserved flow and model.
+[PassthroughUI] PASS: no overlays / world-space card / PC-only camera / nonblocking graphics / preserved flow and model.
+[PassthroughUI] PC search button raycast PASS; no click or search performed.
+[DoorNavigatorTests] PASS: 16 assertions. No microphone or search started.
+[TrackedDoorTests] PASS: 28 assertions. No device or scene modification.
+[PassthroughUI] PASS: operator toggle / four stages / existing 44 assertions / preview render. Real passthrough needs Quest.
+Quest passthrough and Windows audio hardware not tested.

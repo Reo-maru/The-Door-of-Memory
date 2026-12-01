@@ -1,0 +1,4 @@
+PASS
+Saved Demo2 / MemoryWorld isolation and original UI validated.
+6 coordinate / floating-origin / subscription / reconnect checks passed.
+Runtime round trip report: ArtSource/PCExperience/LiveVerification.txt

@@ -1,0 +1,67 @@
+{
+  "lines": [
+    {
+      "cue": "AskPlace",
+      "recordings": [
+        1
+      ],
+      "transcript": "あなたがもう一度見てみたい 行ってみたい場所を教えてください"
+    },
+    {
+      "cue": "AskMemory",
+      "recordings": [
+        2
+      ],
+      "transcript": "その場所にはどんな思い出がありますか?"
+    },
+    {
+      "cue": "Loading",
+      "recordings": [
+        3,
+        4,
+        6,
+        5
+      ],
+      "transcript": "ありがとうございます\nあなたの記憶を読み取っています\nあなたの記憶の風景を探しています\n少しだけ待っていてください"
+    },
+    {
+      "cue": "ReadyDoor",
+      "recordings": [
+        10,
+        11
+      ],
+      "transcript": "準備ができました\nそれでは、記憶の中へ"
+    },
+    {
+      "cue": "ReadyDesktop",
+      "recordings": [
+        10,
+        11
+      ],
+      "transcript": "準備ができました\nそれでは、記憶の中へ"
+    },
+    {
+      "cue": "EnteredDoor",
+      "recordings": [
+        12,
+        13
+      ],
+      "transcript": "ゆっくり歩いてみてください\nあなたの記憶の風景を探してみましょう"
+    },
+    {
+      "cue": "EnteredDesktop",
+      "recordings": [
+        13
+      ],
+      "transcript": "あなたの記憶の風景を探してみましょう"
+    },
+    {
+      "cue": "Returned",
+      "recordings": [
+        15,
+        16
+      ],
+      "transcript": "あなたの記憶の旅はここまでです\n体験してくれてありがとうございました"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "entries": [
+    {
+      "file": "Piichan_01.wav",
+      "transcript": "あなたがもう一度見てみたい、行ってみたい場所を教えてください。",
+      "examples": "何を話せばいい？|何から始めるの？"
+    },
+    {
+      "file": "Piichan_02.wav",
+      "transcript": "その場所にはどんな思い出がありますか？",
+      "examples": "その場所について何を聞きたい？|次の質問は？"
+    },
+    {
+      "file": "Piichan_03.wav",
+      "transcript": "ありがとうございます。",
+      "examples": "話を聞いてくれてありがとう|どういたしまして"
+    },
+    {
+      "file": "Piichan_04.wav",
+      "transcript": "あなたの記憶を読み取っています。",
+      "examples": "今は何を読み取っているの？"
+    },
+    {
+      "file": "Piichan_05.wav",
+      "transcript": "少しだけ待っていてください。",
+      "examples": "少し待ったほうがいい？"
+    },
+    {
+      "file": "Piichan_06.wav",
+      "transcript": "あなたの記憶の風景を探しています。",
+      "examples": "何を探しているの？"
+    },
+    {
+      "file": "Piichan_07.wav",
+      "transcript": "少しずつ景色が見えてきました。",
+      "examples": "景色は見えてきた？"
+    },
+    {
+      "file": "Piichan_08.wav",
+      "transcript": "同じ場所でも記憶の中では少し違って見えるのかもしれません。",
+      "examples": "記憶と実際の場所は違うのかな"
+    },
+    {
+      "file": "Piichan_09.wav",
+      "transcript": "あなたが覚えている景色はどんな景色でしょうか？",
+      "examples": "どんな景色を思い出せばいい？"
+    },
+    {
+      "file": "Piichan_10.wav",
+      "transcript": "準備ができました。",
+      "examples": "準備はできた？"
+    },
+    {
+      "file": "Piichan_11.wav",
+      "transcript": "それでは、記憶の中へ。",
+      "examples": "記憶の中に入りたい"
+    },
+    {
+      "file": "Piichan_12.wav",
+      "transcript": "ゆっくり歩いてみてください。",
+      "examples": "どうやって歩けばいい？"
+    },
+    {
+      "file": "Piichan_13.wav",
+      "transcript": "あなたの記憶の風景を探してみましょう。",
+      "examples": "思い出の風景を一緒に探して"
+    },
+    {
+      "file": "Piichan_14.wav",
+      "transcript": "この景色を覚えておいてください。",
+      "examples": "この景色はどうすればいい？"
+    },
+    {
+      "file": "Piichan_15.wav",
+      "transcript": "あなたの記憶の旅はここまでです。",
+      "examples": "旅はここまで？"
+    },
+    {
+      "file": "Piichan_16.wav",
+      "transcript": "体験してくれてありがとうございました。",
+      "examples": "今日はこれで終わり|さようなら"
+    },
+    {
+      "file": "Piichan_17.wav",
+      "transcript": "懐かしい思い出が残っている場所なんですね。",
+      "examples": "とても懐かしい場所だった"
+    },
+    {
+      "file": "Piichan_18.wav",
+      "transcript": "その頃の景色を少し思い出してみてください。",
+      "examples": "なかなか思い出せない"
+    },
+    {
+      "file": "Piichan_19.wav",
+      "transcript": "時間が経っても記憶の中には残っている景色があります。",
+      "examples": "時間が経っても忘れられないよ"
+    },
+    {
+      "file": "Piichan_20.wav",
+      "transcript": "とても楽しい思い出が残っているんですね。",
+      "examples": "そこで友達と遊んで楽しかった"
+    },
+    {
+      "file": "Piichan_21.wav",
+      "transcript": "きっと、大切な時間だったんですね。",
+      "examples": "家族と過ごした大切な時間だった"
+    },
+    {
+      "file": "Piichan_22.wav",
+      "transcript": "その時の景色をもう一度探してみましょう。",
+      "examples": "あの時の景色をもう一度見たい"
+    },
+    {
+      "file": "Piichan_23.wav",
+      "transcript": "少し寂しい記憶が残っている場所なんですね。",
+      "examples": "少し寂しい思い出がある"
+    }
+  ]
+}

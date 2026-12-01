@@ -1,0 +1,98 @@
+記憶の扉 — T265 開口ポータル
+更新：2026-11-18 / Unity 6000.4.3f1 / Assets/Scenes/demo2.unity
+
+今回の動き
+1. 現実のパススルーとPichanから始まります。
+2. 場所・思い出を話す（またはPCで文字入力）→「はい」で街を準備します。
+3. 読み込み・ドア位置・T265角度の校正が揃うまで街は表示しません。
+4. 実物の扉を開くと、枠の開口から街が見えます。壁と可動扉は実写のままです。
+5. 40度以上開いたドアをくぐると街へ入ります。見えていた街の座標は通過時に動きません。
+6. 街側から同じ開口を振り返ると、現実側のパススルーが見えます。
+7. 同じドアを戻ると現実側へ戻ります。PCのF8でも現実側へ戻せます。
+
+準備（Windows / 同じPC）
+・Quest 3をQuest Link接続し、OpenXRとPassthrough over Linkを有効にします。
+  詳細はSETUP_JA.txtの1〜4。Meta側の設定画面はバージョンにより変わります。
+・T265は可動する扉の下部へ固定し、USBで同じPCへ接続します。
+  固定枠・床に付けると扉の回転は取れません。レンズを扉や金具で覆わないでください。
+・T265対応SDK 2.50.0.3812 / Python 3.9 x64の専用環境を作ります（SETUP_JA.txt）。
+・Tools/T265Door/Start_T265_Windows.cmd をダブルクリックして送信します。
+  送信先は127.0.0.1:9010。TouchDesignerの風用9000番とは別です。
+  USB切断などで停止したら再起動し、閉じた角度・開いた軸を再校正します。
+
+Unityでの設定
+Demo2には配置済みです。再配置が必要な場合だけPlayを止めて、
+  Tools > Memory Demo > Door > Setup Opening Portal (T265)
+を実行します。Editor APIで生成・接続・保存し、二重生成はしません。
+実行前のバックアップ：Assets/Scenes/MemoryDemoBackups/demo2_BeforeOpeningPortal.unity
+
+  Tools > Memory Demo > Door > Open T265 Calibration Console
+を開き、「実物ドアモードに切り替えて保存」を押してからPlayします。
+現在の保存モードはPC体験です。PC用モードのままではT265を使用しません。
+
+校正（毎回のPlay / 送信再起動後）
+1. 扉を閉じ、追跡信頼度が2以上になってから「角度を記録」。
+2. 扉を20〜160度開き「ヒンジ軸を記録」。正しい開く方向で行います。
+3. 扉を閉じます。体験者は現実側に立ち、右コントローラーの同じ基準点を
+   閉じた扉のヒンジ側に当てて「ヒンジ側の位置を記録」。
+4. 同じ基準点を閉じた扉の戸先側に当てて「戸先側の位置を記録」。
+   ヒンジが左右どちらか、ドア幅、現実側の向きを自動で求めます。
+5. 実物の高さを設定します（初期2.1m）。QuestのFloor原点は実際の床0mです。
+6. 扉が向こう側へ開くなら「扉は向こう側へ開く」をON、手前へ開くならOFF。
+7. 街の準備後、扉を少しずつ開き、実写の枠・扉と街の境界が合うか確認します。
+   ずれる場合は枠の2点・高さ・開く方向を取り直してから通過します。
+
+T265の角度は扉専用です。人の通過はQuestの頭の位置と固定枠の交差で判定します。
+再センタリング、Quest追跡原点の変更では枠を再校正してください。
+T265低信頼度・受信停止・Quest位置追跡喪失では街を隠して現実側へ戻します。
+F8や追跡喪失後に街側へ立ったままでも、即座に街が再表示されないようにしています。
+現実側へ戻り、ドアから0.5m離れるか、現実側で扉を閉じると再入場できます。
+パススルー機能自体が停止した場合の実写表示は、Unity側だけでは保証できません。
+
+PCだけで使う場合
+Playを止め、校正ウィンドウの「PCだけの体験モードに切り替えて保存」。
+従来どおり会話→街へ入る→WASD/右ドラッグ→戻る/Escで体験できます。
+PCモードではT265・Quest・風送信を使用しません。
+PC画面だけでは実写パススルーは表示されません。
+
+検証メニュー
+  Tools > Memory Demo > Door > Run Opening Portal Tests And Preview
+閉じた扉、途中開閉、左右のヒンジ、手前開き、帰り口、左右視点の描画、
+待機中の案内表示、準備不足の入場禁止、校正解除、UnityのローカルUDP受信を検証します。
+ArtSource/DoorPortalに透明背景の描画サンプルとVerification.txtを出力します。
+水色の領域が街、透明部分が実機のパススルーに相当するテスト画像です。
+左右視点テストは通常のCameraによる比較です。Quest実機の両眼表示試験ではありません。
+
+追加・変更ファイル
+Assets/Scripts/TrackedDoorPortal.cs：枠と街の固定座標合わせ、入退場と準備判定。
+Assets/Scripts/T265DoorTracker.cs：UDP姿勢、接続変更時の再校正、人工データの区別。
+Assets/Scripts/DoorPortalGeometry.cs：固定枠と可動扉の視線交差計算。
+Assets/Scripts/DoorPortalView.cs：街とパススルーの表示条件、案内用カメラ。
+Assets/Scripts/DoorPortalRendererFeature.cs：Unity 6 RenderGraphの開口描画。
+Assets/Shader/DoorPassthroughAperture.shader：XRの各眼の視線でアルファを切り抜く。
+Assets/Editor/DoorPortalBuilder.cs：Editor APIによる安全な生成と参照検証。
+Assets/Editor/DoorCalibrationWindow.cs：実機の校正操作。
+Assets/Editor/DoorPortalTests.cs：ローカル通信・描画・入退場の検証。
+Assets/MemoryDoor/DoorPortalRenderer.asset：生成した専用Forward Renderer。
+Tools/T265Door/t265_bridge.py：WindowsのT265→UDP送信。
+
+実装上の範囲
+単眼の街プレビューを扉に貼る方式ではなく、Questの各眼で街を直接描画します。
+準備後の街の描画負荷はあります。実機のフレームレートは測定・調整が必要です。
+実物は長方形・縦ヒンジの一枚扉を想定します。引き戸や両開きには別の形状対応が必要です。
+T265単体では実物の扉枠や人・手の形状を測定できないため、それらの自動形状復元は行いません。
+Windows + Quest 3 + T265の実機接続、両眼合成、実写境界の一致は、このMacでは未検証です。
+
+2026-11-18の確認結果
+・Unityのコンパイルとポータル検証36項目に合格。
+・既存の会話16項目、ドア28項目、PC入場条件12項目に合格。
+・実際の渋谷検索を使ったPC体験の往復25項目に合格（再入場を含む）。
+・Pythonの送信形式・UDP通信・人工データ引数の3テストに合格。
+・Play停止時の破棄済みカメラ／案内Transformへの参照を修正し、再実行で例外がないことを確認。
+・地理院写真タイルの低ズーム画像には既存の404応答がありましたが、街の表示と往復テストは完了。
+
+参考動画
+https://www.youtube.com/watch?v=gzaUe3dL5Jg
+Unityの一次資料
+https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/customizing-urp/compatibility-mode/how-to-fullscreen-blit
+SDK・パススルーの資料はSETUP_JA.txt末尾を参照してください。
